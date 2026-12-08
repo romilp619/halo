@@ -27,6 +27,8 @@ gguf_image = (
     .run_commands(
         f"git clone --depth 1 {LLAMA_CPP} /llama.cpp",
         "pip install -r /llama.cpp/requirements/requirements-convert_hf_to_gguf.txt",
+        # Halo saves the tokenizer in the transformers 5 format, which the converter's pinned 4.x cannot read.
+        "pip install -U 'transformers>=5.0'",
         "cmake -S /llama.cpp -B /llama.cpp/build -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF",
         "cmake --build /llama.cpp/build --target llama-quantize -j 8",
     )
@@ -62,7 +64,7 @@ def to_gguf(merged: str, name: str, quant: str) -> str:
 
 
 @app.local_entrypoint()
-def main(adapter: str, name: str, quant: str = "Q4_K_M") -> None:
-    merged = merge.remote(adapter, name)
+def main(adapter: str, name: str, quant: str = "Q4_K_M", skip_merge: bool = False) -> None:
+    merged = f"/mnt/halo/merged/{name}" if skip_merge else merge.remote(adapter, name)
     print(f"merged -> {merged}")
     print(f"gguf -> {to_gguf.remote(merged, name, quant)}")
