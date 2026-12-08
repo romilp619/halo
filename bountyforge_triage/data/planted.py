@@ -362,7 +362,8 @@ class Plant:
 
 def make_plant(rng: random.Random, kind: str, label: str) -> Plant:
     props, envs, shapes = SHAPES[kind]
-    shape = rng.choice(shapes)
+    # A value shown as an example in a comment or doc reads as an example; only placeholders go there.
+    shape = rng.choice([s for s in shapes if not s.doc or label == "test_or_placeholder"])
     value = VALUES[kind][label](rng)
     snippet = shape.code.format(v=value, k=rng.choice(props), K=rng.choice(envs), app=_r(rng, UP + DIG, 10))
     return Plant(kind=kind, label=label, value=value, snippet=snippet, doc=shape.doc)

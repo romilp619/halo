@@ -9,44 +9,24 @@ out of the dataset.
 
 import argparse
 import json
-import os
 import sys
-import time
-import urllib.error
-import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from prompt import messages, parse_label, parse_reason  # noqa: E402
+from api_models import chat  # noqa: E402
+from prompt import parse_label, parse_reason  # noqa: E402
 
 LABELLERS = {
-    "nebius": ("https://api.tokenfactory.nebius.com/v1/chat/completions", "NEBIUS_API_KEY", "deepseek-ai/DeepSeek-V4.1-Flash-1017"),
-    "baseten": ("https://inference.baseten.co/v1/chat/completions", "BASETEN_API_KEY", "zai-org/GLM-5.3"),
-    "meta": ("https://api.meta.ai/v1/chat/completions", "META_API_KEY", "muse-spark-1.3"),
+    "nebius": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "baseten": "zai-org/GLM-5.3",
+    "meta": "muse-spark-1.3",
 }
 
 
-def chat(provider: str, finding: dict, attempts: int = 5) -> str:
-    url, key_env, model = LABELLERS[provider]
-    body = json.dumps({"model": model, "messages": messages(finding), "temperature": 0, "max_tokens": 4096}).encode()
-    request = urllib.request.Request(
-        url, data=body, headers={"Authorization": f"Bearer {os.environ[key_env]}", "Content-Type": "application/json"}
-    )
-    for attempt in range(attempts):
-        try:
-            with urllib.request.urlopen(request, timeout=120) as response:
-                return json.loads(response.read())["choices"][0]["message"]["content"] or ""
-        except (urllib.error.URLError, TimeoutError, KeyError) as exc:
-            if attempt == attempts - 1:
-                return f"error: {exc}"
-            time.sleep(3 * 2**attempt)
-    return ""
-
-
 def label_one(row: dict) -> dict:
-    replies = {p: chat(p, row) for p in LABELLERS}
+    replies = {p: chat(p, model, row) for p, model in LABELLERS.items()}
     labels = {p: parse_label(text) for p, text in replies.items()}
     votes = Counter(label for label in labels.values() if label)
     top, count = votes.most_common(1)[0] if votes else (None, 0)
