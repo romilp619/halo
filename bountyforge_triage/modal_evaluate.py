@@ -48,9 +48,7 @@ def run_eval(data: str, name: str, adapter: str, split: str, limit: int, seed: i
         cmd += ["--limit", str(limit)]
     subprocess.run(cmd, check=True)
     volume.commit()
-    result = json.loads(out.read_text())
-    result.pop("predictions")
-    return result
+    return json.loads(out.read_text())
 
 
 @app.local_entrypoint()

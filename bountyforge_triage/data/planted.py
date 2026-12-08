@@ -193,8 +193,9 @@ _kind("stripe_publishable", ["publishableKey", "stripeKey", "pk"], ["STRIPE_PUBL
 _kind("stripe_webhook", ["webhookSecret", "endpointSecret"], ["STRIPE_WEBHOOK_SECRET"])
 _kind(
     "google_key_server",
-    ["geminiKey", "apiKey", "googleApiKey"],
-    ["GEMINI_API_KEY", "GOOGLE_API_KEY"],
+    # Only names that say "server API": a bare apiKey holding an AIza key reads as a browser key (below).
+    ["geminiKey", "geminiApiKey", "translateApiKey"],
+    ["GEMINI_API_KEY", "VERTEX_API_KEY"],
     [
         Shape('fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={v}",'),
         Shape('const genAI = new GoogleGenerativeAI("{v}");'),
@@ -203,8 +204,8 @@ _kind(
 )
 _kind(
     "google_key_browser",
-    ["apiKey", "mapsKey", "googleMapsApiKey"],
-    ["MAPS_API_KEY"],
+    ["apiKey", "mapsKey", "googleMapsApiKey", "firebaseApiKey"],
+    ["MAPS_API_KEY", "GOOGLE_MAPS_API_KEY"],
     [
         Shape('<script src="https://maps.googleapis.com/maps/api/js?key={v}&callback=initMap"></script>'),
         Shape('const firebaseConfig = {{ apiKey: "{v}", authDomain: "my-app.firebaseapp.com", projectId: "my-app" }};'),
