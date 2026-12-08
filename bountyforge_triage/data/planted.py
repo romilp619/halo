@@ -232,6 +232,106 @@ _kind("password", ["password", "dbPassword", "adminPassword", "pass"], ["DB_PASS
 _kind("generic_api_key", ["apiKey", "api_key", "apikey", "accessToken"], ["API_KEY", "SERVICE_API_KEY"], [Shape('headers: {{ "X-Api-Key": "{v}" }}')])
 _kind("google_oauth_client", ["clientId", "googleClientId"], ["GOOGLE_CLIENT_ID"], [Shape('google.accounts.id.initialize({{ client_id: "{v}", callback: onSignIn }});')])
 
+# ── browser SDK keys: public by design, each with a server-side twin where the vendor has one ──────────────────
+def _uuid(r: random.Random) -> str:
+    h = _r(r, HEX, 32)
+    return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
+
+
+VALUES.update(
+    {
+        "datadog_client_token": {
+            "public_by_design": lambda r: "pub" + _r(r, HEX, 32),
+            "test_or_placeholder": lambda r: "pub" + _placeholder_body(r, HEX, 32),
+        },
+        "datadog_api_key": {"real_secret": lambda r: _r(r, HEX, 32)},
+        "segment_write_key": {
+            "public_by_design": lambda r: _r(r, ALNUM, 32),
+            "test_or_placeholder": lambda r: _placeholder_body(r, ALNUM, 32),
+        },
+        "adyen_client_key": {
+            "public_by_design": lambda r: "live_" + _r(r, UP + DIG, 32),
+            "test_or_placeholder": lambda r: "test_" + _r(r, UP + DIG, 32),
+        },
+        "adyen_api_key": {"real_secret": lambda r: "AQE" + _r(r, ALNUM, 12) + "+" + _r(r, ALNUM + "+/", 80) + "="},
+        "mapbox_public": {
+            "public_by_design": lambda r: "pk.eyJ1Ijoi" + _r(r, ALNUM, 40) + "." + _r(r, ALNUM + "-_", 22),
+        },
+        "mapbox_secret": {"real_secret": lambda r: "sk.eyJ1Ijoi" + _r(r, ALNUM, 40) + "." + _r(r, ALNUM + "-_", 22)},
+        "posthog_project_key": {
+            "public_by_design": lambda r: "phc_" + _r(r, ALNUM, 43),
+            "test_or_placeholder": lambda r: "phc_" + _placeholder_body(r, ALNUM, 43),
+        },
+        "posthog_personal_key": {"real_secret": lambda r: "phx_" + _r(r, ALNUM, 43)},
+        "mixpanel_token": {"public_by_design": lambda r: _r(r, HEX, 32)},
+        "amplitude_key": {"public_by_design": lambda r: _r(r, HEX, 32)},
+        "bugsnag_key": {"public_by_design": lambda r: _r(r, HEX, 32)},
+        "recaptcha_site_key": {"public_by_design": lambda r: "6L" + _r(r, ALNUM + "-_", 38)},
+        "recaptcha_secret": {"real_secret": lambda r: "6L" + _r(r, ALNUM + "-_", 38)},
+        "braintree_tokenization_key": {
+            "public_by_design": lambda r: f"production_{_r(r, LOW + DIG, 8)}_{_r(r, LOW + DIG, 16)}",
+            "test_or_placeholder": lambda r: f"sandbox_{_r(r, LOW + DIG, 8)}_{_r(r, LOW + DIG, 16)}",
+        },
+        "paypal_client_id": {"public_by_design": lambda r: "A" + _r(r, ALNUM + "-_", 79)},
+        "paypal_client_secret": {"real_secret": lambda r: "E" + _r(r, ALNUM + "-_", 79)},
+        "launchdarkly_client_id": {"public_by_design": lambda r: _r(r, HEX, 24)},
+        "launchdarkly_sdk_key": {"real_secret": lambda r: "sdk-" + _uuid(r)},
+        "pusher_key": {"public_by_design": lambda r: _r(r, HEX, 20)},
+        "pusher_secret": {"real_secret": lambda r: _r(r, HEX, 20)},
+        "vonage_video_key": {"public_by_design": lambda r: _r(r, DIG, 8)},
+        "vonage_video_secret": {"real_secret": lambda r: _r(r, HEX, 40)},
+    }
+)
+_kind("datadog_client_token", ["clientToken", "ddClientToken"], ["DD_CLIENT_TOKEN"],
+      [Shape('datadogRum.init({{ applicationId: "{app}", clientToken: "{v}", site: "datadoghq.com", service: "web" }});'),
+       Shape('datadogLogs.init({{ clientToken: "{v}", site: "datadoghq.eu", forwardErrorsToLogs: true }});')])
+_kind("datadog_api_key", ["ddApiKey", "datadogApiKey"], ["DD_API_KEY"],
+      [Shape('fetch("https://api.datadoghq.com/api/v1/series", {{ headers: {{ "DD-API-KEY": "{v}" }} }})'),
+       Shape('const dd = new v1.MetricsApi(client.createConfiguration({{ authMethods: {{ apiKeyAuth: "{v}" }} }}));')])
+_kind("segment_write_key", ["writeKey", "segmentWriteKey", "analyticsWriteKey"], ["SEGMENT_WRITE_KEY"],
+      [Shape('analytics.load("{v}");'), Shape('AnalyticsBrowser.load({{ writeKey: "{v}" }})')])
+_kind("adyen_client_key", ["clientKey", "adyenClientKey"], ["ADYEN_CLIENT_KEY"],
+      [Shape('const checkout = await AdyenCheckout({{ clientKey: "{v}", environment: "live", locale: "en-US" }});')])
+_kind("adyen_api_key", ["adyenApiKey", "xApiKey"], ["ADYEN_API_KEY"],
+      [Shape('const client = new Client({{ apiKey: "{v}", environment: "LIVE" }}); // checkout API, server key'),
+       Shape('headers: {{ "X-API-Key": "{v}" }}, url: "https://checkout-live.adyenpayments.com/checkout/v71/payments"')])
+_kind("mapbox_public", ["accessToken", "mapboxToken"], ["MAPBOX_TOKEN"], [Shape('mapboxgl.accessToken = "{v}";')])
+_kind("mapbox_secret", ["accessToken", "mapboxSecret"], ["MAPBOX_SECRET_TOKEN"], [Shape('mapboxgl.accessToken = "{v}";')])
+_kind("posthog_project_key", ["posthogKey", "apiKey"], ["POSTHOG_KEY"],
+      [Shape('posthog.init("{v}", {{ api_host: "https://us.i.posthog.com", person_profiles: "identified_only" }});')])
+_kind("posthog_personal_key", ["personalApiKey", "posthogPersonalKey"], ["POSTHOG_PERSONAL_API_KEY"],
+      [Shape('headers: {{ Authorization: "Bearer {v}" }}, url: "https://us.posthog.com/api/projects/"')])
+_kind("mixpanel_token", ["mixpanelToken", "mixpanelProjectToken"], ["MIXPANEL_TOKEN"],
+      [Shape('mixpanel.init("{v}", {{ track_pageview: true, persistence: "localStorage" }});')])
+_kind("amplitude_key", ["amplitudeApiKey", "amplitudeKey"], ["AMPLITUDE_API_KEY"],
+      [Shape('amplitude.init("{v}", {{ defaultTracking: true }});'), Shape('amplitude.getInstance().init("{v}");')])
+_kind("bugsnag_key", ["bugsnagApiKey", "bugsnagKey"], ["BUGSNAG_API_KEY"],
+      [Shape('Bugsnag.start({{ apiKey: "{v}", plugins: [new BugsnagPluginReact()] }});')])
+_kind("recaptcha_site_key", ["recaptchaSiteKey", "recaptchaKey", "captchaSiteKey"], ["RECAPTCHA_SITE_KEY"],
+      [Shape('grecaptcha.execute("{v}", {{ action: "login" }}).then(submit);'),
+       Shape('<div class="g-recaptcha" data-sitekey="{v}"></div>')])
+_kind("recaptcha_secret", ["recaptchaSecret", "recaptchaSecretKey"], ["RECAPTCHA_SECRET_KEY"],
+      [Shape('fetch(`https://www.google.com/recaptcha/api/siteverify?secret={v}&response=${{token}}`)')])
+_kind("braintree_tokenization_key", ["authorization", "tokenizationKey"], ["BRAINTREE_TOKENIZATION_KEY"],
+      [Shape('braintree.client.create({{ authorization: "{v}" }}, onClient);')])
+_kind("paypal_client_id", ["paypalClientId", "paypalClientID"], ["PAYPAL_CLIENT_ID"],
+      [Shape('<script src="https://www.paypal.com/sdk/js?client-id={v}&currency=USD"></script>'),
+       Shape('loadScript({{ "client-id": "{v}", currency: "EUR" }})')])
+_kind("paypal_client_secret", ["clientSecret", "paypalSecret"], ["PAYPAL_CLIENT_SECRET"],
+      [Shape('auth: {{ username: PAYPAL_CLIENT_ID, password: "{v}" }}, url: "https://api-m.paypal.com/v1/oauth2/token"')])
+_kind("launchdarkly_client_id", ["clientSideId", "ldClientId"], ["LAUNCHDARKLY_CLIENT_ID"],
+      [Shape('const ldClient = LDClient.initialize("{v}", {{ kind: "user", key: userId }});')])
+_kind("launchdarkly_sdk_key", ["sdkKey", "ldSdkKey"], ["LAUNCHDARKLY_SDK_KEY"],
+      [Shape('const client = LaunchDarkly.init("{v}"); // server SDK')])
+_kind("pusher_key", ["pusherKey", "pusherAppKey"], ["PUSHER_KEY"],
+      [Shape('const pusher = new Pusher("{v}", {{ cluster: "eu", forceTLS: true }});')])
+_kind("pusher_secret", ["pusherSecret", "secret"], ["PUSHER_SECRET"],
+      [Shape('new Pusher({{ appId: "{app}", key: PUSHER_KEY, secret: "{v}", cluster: "eu" }});')])
+_kind("vonage_video_key", ["openTokApiKey", "opentokKey"], ["OPENTOK_API_KEY"],
+      [Shape('const session = OT.initSession("{v}", sessionId);'), Shape('openTok:{{apiKey:"{v}"}}')])
+_kind("vonage_video_secret", ["apiSecret", "openTokSecret"], ["OPENTOK_API_SECRET"],
+      [Shape('const opentok = new OpenTok(OPENTOK_API_KEY, "{v}");')])
+
 # ── false positives: what BountyForge's regexes really catch in UI and library code ──────────────────────────
 UI_TEXT = {
     "password": ["Password must be at least 8 characters", "Enter your password", "Forgot password?", "Confirm new password",
@@ -341,6 +441,39 @@ REASONS = {
     ("config_reference", "false_positive"): "The config object references a variable, not a literal credential.",
 }
 
+
+REASONS.update(
+    {
+        ("datadog_client_token", "public_by_design"): "A Datadog RUM/browser-logs client token (pub prefix), built to ship in browser code; it can only send telemetry.",
+        ("datadog_client_token", "test_or_placeholder"): "A Datadog client token slot with a filler body.",
+        ("datadog_api_key", "real_secret"): "A Datadog API key sent as DD-API-KEY to the Datadog API; it reads and writes account data.",
+        ("segment_write_key", "public_by_design"): "A Segment write key passed to analytics.load; Segment ships it in browser code and it only sends events.",
+        ("segment_write_key", "test_or_placeholder"): "A Segment write key slot with a filler body.",
+        ("adyen_client_key", "public_by_design"): "An Adyen client key (live_ prefix) for the browser checkout; Adyen designs it to be public.",
+        ("adyen_client_key", "test_or_placeholder"): "An Adyen test-environment client key.",
+        ("adyen_api_key", "real_secret"): "An Adyen server API key (AQE prefix) used against the live checkout API; it can make payments.",
+        ("mapbox_public", "public_by_design"): "A Mapbox public token (pk. prefix), meant for map rendering in the browser.",
+        ("mapbox_secret", "real_secret"): "A Mapbox secret token (sk. prefix), which must never ship to a browser.",
+        ("posthog_project_key", "public_by_design"): "A PostHog project API key (phc_ prefix) for posthog.init; it only ingests events.",
+        ("posthog_project_key", "test_or_placeholder"): "A PostHog project key slot with a filler body.",
+        ("posthog_personal_key", "real_secret"): "A PostHog personal API key (phx_ prefix) sent as a Bearer token; it can read and change project data.",
+        ("mixpanel_token", "public_by_design"): "A Mixpanel project token passed to mixpanel.init, public by design.",
+        ("amplitude_key", "public_by_design"): "An Amplitude browser SDK API key passed to amplitude.init, public by design.",
+        ("bugsnag_key", "public_by_design"): "A Bugsnag notifier API key in Bugsnag.start; it only reports errors and ships in client code.",
+        ("recaptcha_site_key", "public_by_design"): "A reCAPTCHA site key used by grecaptcha in the page; site keys are public.",
+        ("recaptcha_secret", "real_secret"): "A reCAPTCHA secret key sent to the siteverify API; it belongs on the server only.",
+        ("braintree_tokenization_key", "public_by_design"): "A Braintree tokenization key for the browser client SDK, designed to be public.",
+        ("braintree_tokenization_key", "test_or_placeholder"): "A Braintree sandbox tokenization key.",
+        ("paypal_client_id", "public_by_design"): "A PayPal client ID in the JS SDK script URL, public by design.",
+        ("paypal_client_secret", "real_secret"): "A PayPal client secret used for the OAuth token endpoint; it grants API access to the account.",
+        ("launchdarkly_client_id", "public_by_design"): "A LaunchDarkly client-side ID for the browser SDK, public by design.",
+        ("launchdarkly_sdk_key", "real_secret"): "A LaunchDarkly server SDK key (sdk- prefix); it exposes all flag rules and must stay server-side.",
+        ("pusher_key", "public_by_design"): "A Pusher app key used by the browser client, public by design.",
+        ("pusher_secret", "real_secret"): "A Pusher app secret passed to the server library; it can sign and publish events.",
+        ("vonage_video_key", "public_by_design"): "A Vonage/OpenTok video API key (numeric project ID) used by OT.initSession in the browser.",
+        ("vonage_video_secret", "real_secret"): "A Vonage/OpenTok API secret passed to the server library; it mints session tokens.",
+    }
+)
 
 def reason_for(kind: str, label: str, doc: bool) -> str:
     reason = REASONS[(kind, label)]
