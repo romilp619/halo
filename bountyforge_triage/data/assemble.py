@@ -1,7 +1,7 @@
 """Assemble the published dataset from raw.jsonl and natural_labels.jsonl.
 
-Writes, per split, `<split>.jsonl` (one finding with its label and reason) and `sft_<split>.jsonl` (chat
-messages for Halo SFT). Natural rows labelled real_secret are left out: a working key found in a public package is
+Writes `<split>.jsonl`: one finding per row with its label and reason, and the same row as chat `messages`
+for Halo SFT. Natural rows labelled real_secret are left out: a working key found in a public package is
 reported to its owner, not republished. Test and val rows that nearly duplicate a training row are dropped.
 
     python assemble.py --data <data dir>
@@ -81,11 +81,11 @@ def main() -> None:
     for split, split_rows in by_split.items():
         rng.shuffle(split_rows)
         (args.data / f"{split}.jsonl").write_text(
-            "".join(json.dumps({k: r.get(k) for k in fields}) + "\n" for r in split_rows)
-        )
-        (args.data / f"sft_{split}.jsonl").write_text(
             "".join(
-                json.dumps({"messages": messages(r) + [{"role": "assistant", "content": answer(r["label"], r["reason"])}]})
+                json.dumps(
+                    {k: r.get(k) for k in fields}
+                    | {"messages": messages(r) + [{"role": "assistant", "content": answer(r["label"], r["reason"])}]}
+                )
                 + "\n"
                 for r in split_rows
             )
