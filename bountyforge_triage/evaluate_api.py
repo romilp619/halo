@@ -31,8 +31,12 @@ def main() -> None:
     if args.limit:
         rows = rows[: args.limit]
     started = time.time()
+    replies = []
     with ThreadPoolExecutor(args.workers) as pool:
-        replies = list(pool.map(lambda r: chat(args.provider, args.model, r), rows))
+        for reply in pool.map(lambda r: chat(args.provider, args.model, r), rows):
+            replies.append(reply)
+            if len(replies) % 200 == 0:
+                print(f"{len(replies)}/{len(rows)}", flush=True)
 
     gold = [r["label"] for r in rows]
     pred = [parse_label(t) for t in replies]
@@ -49,7 +53,8 @@ def main() -> None:
     args.out.write_text(json.dumps(result, indent=1))
     m = result["model_scores"]
     print(f"{args.provider}/{args.model}: accuracy {m['accuracy']:.3f}  macro-F1 {m['macro_f1']:.3f}  "
-          f"real recall {m['real_secret_recall']:.3f}  noise removed {m['noise_removed']:.3f}  unparsed {m['unparsed']}")
+          f"real recall {m['real_secret_recall']:.3f}  noise removed {m['noise_removed']:.3f}  unparsed {m['unparsed']}  "
+          f"errors {sum(t.startswith('error:') for t in replies)}")
 
 
 if __name__ == "__main__":

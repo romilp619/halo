@@ -1,0 +1,252 @@
+{
+ "provider": "meta",
+ "model": "muse-spark-1.3",
+ "data": "/home/romil/hackathon_projects/bountyforge-data/v1/test.jsonl",
+ "seconds": 39.8,
+ "model_scores": {
+  "n": 24,
+  "accuracy": 0.9583333333333334,
+  "macro_f1": 0.986842105263158,
+  "real_secret_recall": 0.9,
+  "noise_removed": 1.0,
+  "unparsed": 1,
+  "per_label": {
+   "real_secret": {
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9473684210526316,
+    "support": 10
+   },
+   "public_by_design": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 4
+   },
+   "test_or_placeholder": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 5
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "null": 1,
+    "real_secret": 9
+   },
+   "public_by_design": {
+    "public_by_design": 4
+   },
+   "test_or_placeholder": {
+    "test_or_placeholder": 5
+   },
+   "false_positive": {
+    "false_positive": 5
+   }
+  }
+ },
+ "rule_baseline_scores": {
+  "n": 24,
+  "accuracy": 0.5,
+  "macro_f1": 0.3076923076923077,
+  "real_secret_recall": 0.8,
+  "noise_removed": 0.42857142857142855,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.5,
+    "recall": 0.8,
+    "f1": 0.6153846153846154,
+    "support": 10
+   },
+   "public_by_design": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 4
+   },
+   "test_or_placeholder": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 0.5,
+    "recall": 0.8,
+    "f1": 0.6153846153846154,
+    "support": 5
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 8,
+    "false_positive": 2
+   },
+   "public_by_design": {
+    "real_secret": 4
+   },
+   "test_or_placeholder": {
+    "real_secret": 3,
+    "false_positive": 2
+   },
+   "false_positive": {
+    "false_positive": 4,
+    "real_secret": 1
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "a99cb5251db060f6",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The matched value contains \"your-bot-token\" placeholder text, not a real credential."
+  },
+  {
+   "id": "7f81ff0a6ae86768",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIza-format value assigned to googleMapsApiKey is a Google Maps browser key designed to be public."
+  },
+  {
+   "id": "bcc5dbdb89b2c699",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: No credential present, only a reference to process.env.API_KEY.\n"
+  },
+  {
+   "id": "fa5cad1586fbbb2c",
+   "gold": "real_secret",
+   "pred": null,
+   "reply": ""
+  },
+  {
+   "id": "dec75faf1906a4a7",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a Sentry ingest DSN which is designed to be public in client code."
+  },
+  {
+   "id": "7100e81133a5979f",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: High-entropy npm_ authToken in client-side config is a private package-access credential, not designed for public exposure."
+  },
+  {
+   "id": "b781afdbc3d478c6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Valid glpat-format token exposed as production token in window.__APP_CONFIG__.\n"
+  },
+  {
+   "id": "9960b835ba2e5eb6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Exported ADMIN_PASSWORD is assigned a high-entropy random-looking string with no test or placeholder indicators.\n"
+  },
+  {
+   "id": "fd990f8e4d34415b",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: npm_ token has high-entropy live format that grants registry account access and must not be in client code.\n"
+  },
+  {
+   "id": "91925b723f70feb6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Hardcoded npm_ token with high-entropy string assigned to authToken grants npm account access.\n"
+  },
+  {
+   "id": "5fe02425bbe985fc",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: AIza key used in Maps Loader with places library is a browser key meant to be public.\n"
+  },
+  {
+   "id": "87f1f4049ba69444",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Value matches SendGrid SG. secret key format that grants email API access, not a public Firebase key.\n"
+  },
+  {
+   "id": "f02502fe1c281686",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a Firebase web apiKey in firebaseConfig which is designed to be public in browser code.\n"
+  },
+  {
+   "id": "db5dbd912405a916",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: Value contains repeated EXAMPLEKEY text indicating a documented example placeholder."
+  },
+  {
+   "id": "cfa65e9636b1d287",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: High-entropy 40-char api_key hardcoded alongside BedrockRuntimeClient indicates exposed server-side credential.\n"
+  },
+  {
+   "id": "a953ba233bb3d860",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: This is the canonical jwt.io documentation example with John Doe and sub 1234567890.\n"
+  },
+  {
+   "id": "904e282b96930ce1",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value \"Copy API key\" with title \"Sign in\" is UI button text, not a credential."
+  },
+  {
+   "id": "854af2470d546f62",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The sequential 0123456789abcdef value appears in an @example snippet as documentation placeholder.\n"
+  },
+  {
+   "id": "27adffa06f7ff917",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: It embeds a Postgres URL with username, password, and RDS hostname in client-side JS.\n"
+  },
+  {
+   "id": "0f1df918887e8f62",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match contains variable references t.token and r, not a literal credential value."
+  },
+  {
+   "id": "24be9ae7cbeb1e0a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified code referencing variables e.apiKey and r, not an actual credential value."
+  },
+  {
+   "id": "d57aa4b70761dee0",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The sequential AIza key with my-app project IDs is a dummy example config, not a real credential."
+  },
+  {
+   "id": "ad137ffeafcc3e7f",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The SG-formatted high-entropy key is hardcoded in sgMail.setApiKey, indicating a live server-side credential in client code.\n"
+  },
+  {
+   "id": "dfd290b6f99873ea",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The string \"Choose a strong password\" is UI helper text for a password field, not an actual credential.\n"
+  }
+ ]
+}

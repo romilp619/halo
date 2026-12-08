@@ -1,0 +1,252 @@
+{
+ "provider": "openrouter",
+ "model": "anthropic/claude-sonnet-5.5",
+ "data": "/home/romil/hackathon_projects/bountyforge-data/v1/test.jsonl",
+ "seconds": 7.7,
+ "model_scores": {
+  "n": 24,
+  "accuracy": 0.9583333333333334,
+  "macro_f1": 0.9415584415584416,
+  "real_secret_recall": 1.0,
+  "noise_removed": 1.0,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 10
+   },
+   "public_by_design": {
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571428571428571,
+    "support": 4
+   },
+   "test_or_placeholder": {
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 5
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 10
+   },
+   "public_by_design": {
+    "test_or_placeholder": 1,
+    "public_by_design": 3
+   },
+   "test_or_placeholder": {
+    "test_or_placeholder": 5
+   },
+   "false_positive": {
+    "false_positive": 5
+   }
+  }
+ },
+ "rule_baseline_scores": {
+  "n": 24,
+  "accuracy": 0.5,
+  "macro_f1": 0.3076923076923077,
+  "real_secret_recall": 0.8,
+  "noise_removed": 0.42857142857142855,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.5,
+    "recall": 0.8,
+    "f1": 0.6153846153846154,
+    "support": 10
+   },
+   "public_by_design": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 4
+   },
+   "test_or_placeholder": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 0.5,
+    "recall": 0.8,
+    "f1": 0.6153846153846154,
+    "support": 5
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 8,
+    "false_positive": 2
+   },
+   "public_by_design": {
+    "real_secret": 4
+   },
+   "test_or_placeholder": {
+    "real_secret": 3,
+    "false_positive": 2
+   },
+   "false_positive": {
+    "false_positive": 4,
+    "real_secret": 1
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "a99cb5251db060f6",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The value \"xoxb-your-bot-token\" is an obvious Slack bot token placeholder (\"your-bot-token\"), not a real token, and appears in a sample config object."
+  },
+  {
+   "id": "7f81ff0a6ae86768",
+   "gold": "public_by_design",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The key sits in a code comment (` * var googleMapsApiKey=...`) that documents example usage of `validateInput` with `https://example.com`, so it is a documentation sample. The value also does not match a genuine Google key, which would be 39 characters starting with \"AIzaSy\"."
+  },
+  {
+   "id": "bcc5dbdb89b2c699",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The matched text is a config object reading `process.env.API_KEY`, which is a variable reference and not a hardcoded credential, and it appears inside a function parameter default in what looks like a mangled or injected snippet."
+  },
+  {
+   "id": "fa5cad1586fbbb2c",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value is a correctly formatted npm access token (npm_ plus 36 random characters), hardcoded as `this.npmToken` in client code, and it is not a placeholder or example. Its odd placement inside a generated protobuf loop suggests it was injected during the build, but it is still a usable credential."
+  },
+  {
+   "id": "dec75faf1906a4a7",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN (public key plus ingest URL) is designed to be embedded in client-side code and only permits sending error events, so it is not a vulnerability by itself."
+  },
+  {
+   "id": "7100e81133a5979f",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value is an npm access token in the `npm_` + 36-character format, hardcoded as `authToken` in client code, and nothing in the context marks it as a placeholder."
+  },
+  {
+   "id": "b781afdbc3d478c6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value is a correctly formatted GitLab PAT (`glpat-` plus 20 random characters) in a production `__APP_CONFIG__` token field, with no sign of being a placeholder or example; the surrounding hashing code is just adjacent bundle content."
+  },
+  {
+   "id": "9960b835ba2e5eb6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: An exported ADMIN_PASSWORD constant holds a high-entropy, random-looking password (not a placeholder or default), which is a hardcoded admin credential in client code."
+  },
+  {
+   "id": "fd990f8e4d34415b",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The config holds an npm access token in the valid `npm_` format with 36 random characters, which is a server-side publishing credential that shouldn't appear in client code."
+  },
+  {
+   "id": "91925b723f70feb6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value matches the npm access token format (`npm_` plus 36 random alphanumeric characters), looks randomly generated rather than a placeholder, and is hardcoded as `this.authToken` in client code, where it would grant access to the npm registry."
+  },
+  {
+   "id": "5fe02425bbe985fc",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The \"AIza\"-prefixed key is passed to a Google Maps JS API `Loader` with `version: \"weekly\"` and `libraries: [\"places\"]`, which is a browser Maps key that Google designs to be public and restricted by referrer."
+  },
+  {
+   "id": "87f1f4049ba69444",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value has the SendGrid API key format (SG.<22 chars>.<43 chars>), a server-side credential, not a Firebase web key despite the \"Firebase Config\" pattern name, and it sits in a runtime config with no sign of being a placeholder."
+  },
+  {
+   "id": "f02502fe1c281686",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The key sits in a Firebase web config object (`firebaseConfig` with `authDomain` and `projectId`), and Firebase web apiKeys are designed to be public in browser code."
+  },
+  {
+   "id": "db5dbd912405a916",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The Telegram token is a dummy value, with a \"123456789\" bot ID and a body of repeated \"EXAMPLEKEY\", so it is not a working credential."
+  },
+  {
+   "id": "cfa65e9636b1d287",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: A 40-character high-entropy value is assigned to `this.api_key` in what looks like AWS Bedrock Runtime SDK code, and it matches no placeholder or example pattern, so it is likely a live credential, though the match may be only loosely tied to the surrounding SDK imports."
+  },
+  {
+   "id": "a953ba233bb3d860",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: This is the well-known jwt.io example token (sub \"1234567890\", name \"John Doe\", iat 1516239022, signed with the documented sample secret), not a real credential."
+  },
+  {
+   "id": "904e282b96930ce1",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The matched value \"Copy API key\" is a UI text label assigned alongside a \"Sign in\" title, not a credential."
+  },
+  {
+   "id": "854af2470d546f62",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The key sits in a JSDoc `@example` comment and is an obvious dummy sequence (0123456789abcdef repeated), not a working Mailgun credential."
+  },
+  {
+   "id": "27adffa06f7ff917",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The postgres:// connection string has a non-placeholder username and random-looking password pointing at a real AWS RDS host, so it grants database access and should not be in client code."
+  },
+  {
+   "id": "0f1df918887e8f62",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified code assigning variables (t.token, r) to an options object, with no literal credential value present."
+  },
+  {
+   "id": "24be9ae7cbeb1e0a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified bundled code (Buffer polyfill context) where `auth: e.apiKey, key: r` are variable references, not literal credential values."
+  },
+  {
+   "id": "d57aa4b70761dee0",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The apiKey \"AIza1234567890abcdefghij1234567890abcde\" uses sequential digits and alphabet filler, and the config's \"my-app\" projectId and authDomain are generic placeholders. This looks like a documentation-style example rather than a real Firebase key, which would be public by design anyway."
+  },
+  {
+   "id": "ad137ffeafcc3e7f",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: A SendGrid API key in the `SG.<22 chars>.<43 chars>` format is passed directly to `sgMail.setApiKey(...)` in client code, with no placeholder markers, so it looks like a live server-side key that grants email-sending access."
+  },
+  {
+   "id": "dfd290b6f99873ea",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The matched value is UI placeholder text (\"Choose a strong password\") in a localization or label object, not an actual credential."
+  }
+ ]
+}

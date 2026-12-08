@@ -1,6 +1,8 @@
 """Collect the JavaScript that live bug bounty targets serve, for a real-world slice of the dataset.
 
-Hosts come from the in-scope web assets of public HackerOne and Bugcrowd programs (arkadiyt/bounty-targets-data).
+Hosts come from the in-scope web assets of public HackerOne and Bugcrowd programs (arkadiyt/bounty-targets-data)
+and, when INTIGRITI_API_KEY is set, of open public Intigriti programs. Private and invite-only programs are never
+used: their scope is confidential.
 Firecrawl renders each host's page in a browser, so scripts the page injects at runtime are found too; the bundles
 themselves are then fetched with plain GET requests, as any visitor's browser would. Nothing is sent but GETs of
 public pages and files.
@@ -27,6 +29,7 @@ TARGET_LISTS = {
     "hackerone": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/hackerone_data.json",
     "bugcrowd": "https://raw.githubusercontent.com/arkadiyt/bounty-targets-data/main/data/bugcrowd_data.json",
 }
+INTIGRITI = "https://api.intigriti.com/external/researcher/v1/programs"
 FIRECRAWL = "https://api.firecrawl.dev/v2/scrape"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 MAX_SCRIPTS = 15
@@ -40,7 +43,10 @@ def _host_of(asset: str) -> str | None:
         asset = "www." + asset[2:]
     if "://" not in asset:
         asset = "https://" + asset
-    host = (urllib.parse.urlsplit(asset).hostname or "").strip(".")
+    try:
+        host = (urllib.parse.urlsplit(asset).hostname or "").strip(".")
+    except ValueError:  # scope text that is not a URL, such as "[all subdomains]"
+        return None
     return host if HOST_RE.match(host) and "*" not in host else None
 
 
@@ -61,8 +67,41 @@ def target_hosts(rng: random.Random) -> list[tuple[str, str, str]]:
                         hosts.append(host)
             name = prog.get("handle") or prog.get("name") or prog.get("url", "")
             out += [(h, platform, name) for h in hosts[:2]]
+    if os.environ.get("INTIGRITI_API_KEY"):
+        out += _intigriti_hosts(os.environ["INTIGRITI_API_KEY"])
     rng.shuffle(out)
     return out
+
+
+def _intigriti_json(url: str, key: str):
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def _intigriti_hosts(key: str) -> list[tuple[str, str, str]]:
+    """Up to two in-scope web hosts of each open, public Intigriti program."""
+    programs = [
+        p for p in _intigriti_json(f"{INTIGRITI}?limit=500", key)["records"]
+        if p["confidentialityLevel"]["value"] == "Public" and p["status"]["value"] == "Open"
+    ]
+
+    def hosts_of(program):
+        try:
+            detail = _intigriti_json(f"{INTIGRITI}/{program['id']}", key)
+        except urllib.error.HTTPError:  # a program whose detail this account may not read
+            return []
+        hosts = []
+        for asset in (detail.get("domains") or {}).get("content", []):
+            in_scope = "out of scope" not in asset["tier"]["value"].lower()
+            if in_scope and asset["type"]["value"].lower() in {"url", "wildcard"}:
+                host = _host_of(asset["endpoint"])
+                if host and host not in hosts:
+                    hosts.append(host)
+        return [(h, "intigriti", program["handle"]) for h in hosts[:2]]
+
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        return [h for hosts in pool.map(hosts_of, programs) for h in hosts]
 
 
 def _get(url: str, limit: int = MAX_FILE) -> bytes | None:

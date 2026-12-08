@@ -1,0 +1,116 @@
+{
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "adapter": null,
+ "data": "R0W8L/bountyforge-secret-triage",
+ "seed": 0,
+ "seconds": 76.4,
+ "model_scores": {
+  "n": 932,
+  "accuracy": 0.6512875536480687,
+  "macro_f1": 0.610103248543484,
+  "real_secret_recall": 0.9807073954983923,
+  "noise_removed": 0.6537842190016103,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.5865384615384616,
+    "recall": 0.9807073954983923,
+    "f1": 0.7340553549939832,
+    "support": 311
+   },
+   "public_by_design": {
+    "precision": 0.7777777777777778,
+    "recall": 0.32666666666666666,
+    "f1": 0.46009389671361506,
+    "support": 150
+   },
+   "test_or_placeholder": {
+    "precision": 0.6147540983606558,
+    "recall": 0.5791505791505791,
+    "f1": 0.5964214711729622,
+    "support": 259
+   },
+   "false_positive": {
+    "precision": 0.9809523809523809,
+    "recall": 0.4858490566037736,
+    "f1": 0.6498422712933755,
+    "support": 212
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 305,
+    "public_by_design": 5,
+    "test_or_placeholder": 1
+   },
+   "public_by_design": {
+    "real_secret": 84,
+    "public_by_design": 49,
+    "test_or_placeholder": 17
+   },
+   "test_or_placeholder": {
+    "test_or_placeholder": 150,
+    "false_positive": 2,
+    "public_by_design": 9,
+    "real_secret": 98
+   },
+   "false_positive": {
+    "real_secret": 33,
+    "test_or_placeholder": 76,
+    "false_positive": 103
+   }
+  }
+ },
+ "rule_baseline_scores": {
+  "n": 932,
+  "accuracy": 0.3701716738197425,
+  "macro_f1": 0.2111106697386192,
+  "real_secret_recall": 0.9453376205787781,
+  "noise_removed": 0.12560386473429952,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.35125448028673834,
+    "recall": 0.9453376205787781,
+    "f1": 0.5121951219512195,
+    "support": 311
+   },
+   "public_by_design": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 150
+   },
+   "test_or_placeholder": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 259
+   },
+   "false_positive": {
+    "precision": 0.5368421052631579,
+    "recall": 0.24056603773584906,
+    "f1": 0.3322475570032573,
+    "support": 212
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 294,
+    "false_positive": 17
+   },
+   "public_by_design": {
+    "real_secret": 140,
+    "false_positive": 10
+   },
+   "test_or_placeholder": {
+    "real_secret": 242,
+    "false_positive": 17
+   },
+   "false_positive": {
+    "false_positive": 51,
+    "real_secret": 161
+   }
+  }
+ }
+}

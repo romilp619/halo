@@ -1,0 +1,252 @@
+{
+ "provider": "mistral",
+ "model": "mistral-large-latest",
+ "data": "/home/romil/hackathon_projects/bountyforge-data/v1/test.jsonl",
+ "seconds": 34.6,
+ "model_scores": {
+  "n": 24,
+  "accuracy": 0.9583333333333334,
+  "macro_f1": 0.9444444444444444,
+  "real_secret_recall": 1.0,
+  "noise_removed": 1.0,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 10
+   },
+   "public_by_design": {
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.888888888888889,
+    "support": 4
+   },
+   "test_or_placeholder": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 5
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 10
+   },
+   "public_by_design": {
+    "public_by_design": 4
+   },
+   "test_or_placeholder": {
+    "test_or_placeholder": 4,
+    "public_by_design": 1
+   },
+   "false_positive": {
+    "false_positive": 5
+   }
+  }
+ },
+ "rule_baseline_scores": {
+  "n": 24,
+  "accuracy": 0.5,
+  "macro_f1": 0.3076923076923077,
+  "real_secret_recall": 0.8,
+  "noise_removed": 0.42857142857142855,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.5,
+    "recall": 0.8,
+    "f1": 0.6153846153846154,
+    "support": 10
+   },
+   "public_by_design": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 4
+   },
+   "test_or_placeholder": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 0.5,
+    "recall": 0.8,
+    "f1": 0.6153846153846154,
+    "support": 5
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 8,
+    "false_positive": 2
+   },
+   "public_by_design": {
+    "real_secret": 4
+   },
+   "test_or_placeholder": {
+    "real_secret": 3,
+    "false_positive": 2
+   },
+   "false_positive": {
+    "false_positive": 4,
+    "real_secret": 1
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "a99cb5251db060f6",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The value \"xoxb-your-bot-token\" is a placeholder/example string indicating where a real Slack bot token should be inserted, not an actual credential."
+  },
+  {
+   "id": "7f81ff0a6ae86768",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: Google Maps browser API key (AIza... prefix) assigned to variable googleMapsApiKey, designed to be public in client-side JavaScript."
+  },
+  {
+   "id": "bcc5dbdb89b2c699",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The matched value is a reference to an environment variable (`process.env.API_KEY`), not an actual hardcoded credential or secret."
+  },
+  {
+   "id": "fa5cad1586fbbb2c",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value matches the npm access token format (npm_ prefix + 36 alphanumeric chars) and is hardcoded in client-side JavaScript, exposing a credential that grants npm registry access."
+  },
+  {
+   "id": "dec75faf1906a4a7",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: Sentry DSNs are public identifiers designed to be embedded in client-side code for error reporting and do not grant access to the Sentry account or project data."
+  },
+  {
+   "id": "7100e81133a5979f",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value is an npm access token (npm_ prefix) embedded in client-side JavaScript, which is a live credential granting registry account access and must never be exposed in browser code."
+  },
+  {
+   "id": "b781afdbc3d478c6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: A production GitLab Personal Access Token (glpat-...) is exposed in client-side window.__APP_CONFIG__, granting API access to the GitLab account to anyone who views the page source."
+  },
+  {
+   "id": "9960b835ba2e5eb6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Exported `ADMIN_PASSWORD` constant contains a strong, randomly-generated password hardcoded in JavaScript source, exposing a working admin credential."
+  },
+  {
+   "id": "fd990f8e4d34415b",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value is a live npm access token (npm_ prefix) hardcoded in client-side JavaScript, which grants authenticated access to the npm registry and must not be exposed in browser code."
+  },
+  {
+   "id": "91925b723f70feb6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value is an npm access token (npm_ prefix + 36-char secret) hardcoded in client-side JavaScript, granting publish and registry access to the owner's npm account."
+  },
+  {
+   "id": "5fe02425bbe985fc",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: Google Maps JavaScript API browser key (AIza... prefix) passed to the client-side Loader with libraries:[\"places\"], designed to be public and restricted by HTTP referrers."
+  },
+  {
+   "id": "87f1f4049ba69444",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The value matches the SendGrid API key format (SG.xxxx.yyyy), a server-side secret credential for the SendGrid email API that must not be exposed in client-side JavaScript, despite the pattern mislabeling it as Firebase."
+  },
+  {
+   "id": "f02502fe1c281686",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Firebase web API key (AIza... prefix) inside a client-side firebaseConfig object, which is designed to be public in browser code and secured via Firebase security rules and domain restrictions, not a secret credential."
+  },
+  {
+   "id": "db5dbd912405a916",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The token value \"123456789:EXAMPLEKEYEXAMPLEKEYEXAMPLEKEYEXAMP\" contains repeated \"EXAMPLEKEY\" strings, making it an obvious documented placeholder rather than a real Telegram bot credential."
+  },
+  {
+   "id": "cfa65e9636b1d287",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Hardcoded 40-character alphanumeric API key assigned to `this.api_key` in client-side JavaScript code with no test/placeholder indicators."
+  },
+  {
+   "id": "a953ba233bb3d860",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: This is the canonical example JWT from jwt.io documentation (payload contains \"sub\":\"1234567890\",\"name\":\"John Doe\"), not a real credential."
+  },
+  {
+   "id": "904e282b96930ce1",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The matched value is the literal UI text \"Copy API key\" (a button label or instruction), not an actual API credential."
+  },
+  {
+   "id": "854af2470d546f62",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The value appears in a JSDoc `@example` comment and uses the obvious dummy hex pattern `0123456789abcdef` repeated twice, indicating a documented placeholder rather than a live Mailgun key."
+  },
+  {
+   "id": "27adffa06f7ff917",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: PostgreSQL connection string with embedded password for an AWS RDS instance exposed in client-side JavaScript, granting direct database access."
+  },
+  {
+   "id": "0f1df918887e8f62",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match shows minified code constructing an options object from variable references (t.token, r), not an actual hardcoded credential value."
+  },
+  {
+   "id": "24be9ae7cbeb1e0a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match shows variable references (`e.apiKey` and `r`) being assigned to an options object in minified code, not a hardcoded credential value."
+  },
+  {
+   "id": "d57aa4b70761dee0",
+   "gold": "test_or_placeholder",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: Firebase web API keys (AIza...) in the client config object are designed to be public and do not grant access without Firebase Security Rules."
+  },
+  {
+   "id": "ad137ffeafcc3e7f",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Hardcoded SendGrid API key (SG. prefix) is a live server-side credential that grants full access to the SendGrid account and must not be exposed in client-side JavaScript."
+  },
+  {
+   "id": "dfd290b6f99873ea",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value \"Choose a strong password\" is UI instructional text for a password input placeholder, not an actual credential."
+  }
+ ]
+}

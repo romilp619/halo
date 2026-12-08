@@ -17,7 +17,7 @@ PROVIDERS = {
 }
 
 
-def chat(provider: str, model: str, finding: dict, attempts: int = 5, max_tokens: int = 4096) -> str:
+def chat(provider: str, model: str, finding: dict, attempts: int = 8, max_tokens: int = 4096) -> str:
     """The model's reply to the triage prompt for one finding; an 'error: ...' string once retries run out."""
     url, key_env = PROVIDERS[provider]
     body = json.dumps({"model": model, "messages": messages(finding), "temperature": 0, "max_tokens": max_tokens}).encode()
@@ -26,7 +26,7 @@ def chat(provider: str, model: str, finding: dict, attempts: int = 5, max_tokens
     )
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(request, timeout=180) as response:
+            with urllib.request.urlopen(request, timeout=120) as response:
                 content = json.loads(response.read())["choices"][0]["message"]["content"] or ""
             # Mistral's reasoning models return a list of parts; the answer is the text parts, not the thinking.
             if isinstance(content, list):
@@ -35,5 +35,5 @@ def chat(provider: str, model: str, finding: dict, attempts: int = 5, max_tokens
         except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
             if attempt == attempts - 1:
                 return f"error: {exc}"
-            time.sleep(3 * 2**attempt)
+            time.sleep(min(60, 3 * 2**attempt))  # rate limits (429) clear within a minute
     return ""

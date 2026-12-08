@@ -1,0 +1,257 @@
+{
+ "provider": "mistral",
+ "model": "ministral-8b-latest",
+ "data": "/home/romil/hackathon_projects/bountyforge-data/v1/test.jsonl",
+ "seconds": 2.6,
+ "model_scores": {
+  "n": 24,
+  "accuracy": 0.6666666666666666,
+  "macro_f1": 0.5620882740447958,
+  "real_secret_recall": 1.0,
+  "noise_removed": 0.7857142857142857,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.7692307692307693,
+    "recall": 1.0,
+    "f1": 0.8695652173913044,
+    "support": 10
+   },
+   "public_by_design": {
+    "precision": 0.5,
+    "recall": 0.25,
+    "f1": 0.3333333333333333,
+    "support": 4
+   },
+   "test_or_placeholder": {
+    "precision": 0.5,
+    "recall": 0.6,
+    "f1": 0.5454545454545454,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 0.6666666666666666,
+    "recall": 0.4,
+    "f1": 0.5,
+    "support": 5
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 10
+   },
+   "public_by_design": {
+    "real_secret": 2,
+    "public_by_design": 1,
+    "test_or_placeholder": 1
+   },
+   "test_or_placeholder": {
+    "test_or_placeholder": 3,
+    "false_positive": 1,
+    "public_by_design": 1
+   },
+   "false_positive": {
+    "real_secret": 1,
+    "test_or_placeholder": 2,
+    "false_positive": 2
+   }
+  }
+ },
+ "rule_baseline_scores": {
+  "n": 24,
+  "accuracy": 0.5,
+  "macro_f1": 0.3076923076923077,
+  "real_secret_recall": 0.8,
+  "noise_removed": 0.42857142857142855,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.5,
+    "recall": 0.8,
+    "f1": 0.6153846153846154,
+    "support": 10
+   },
+   "public_by_design": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 4
+   },
+   "test_or_placeholder": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 0.5,
+    "recall": 0.8,
+    "f1": 0.6153846153846154,
+    "support": 5
+   }
+  },
+  "confusion": {
+   "real_secret": {
+    "real_secret": 8,
+    "false_positive": 2
+   },
+   "public_by_design": {
+    "real_secret": 4
+   },
+   "test_or_placeholder": {
+    "real_secret": 3,
+    "false_positive": 2
+   },
+   "false_positive": {
+    "false_positive": 4,
+    "real_secret": 1
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "a99cb5251db060f6",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: **test_or_placeholder**\nreason: The token value contains `\"your-bot-token\"`, a clear placeholder/placeholder pattern."
+  },
+  {
+   "id": "7f81ff0a6ae86768",
+   "gold": "public_by_design",
+   "pred": "real_secret",
+   "reply": "label: **real_secret**\nreason: Live Google Maps API key (`AIzafu8pcca...`) exposed in client-side code."
+  },
+  {
+   "id": "bcc5dbdb89b2c699",
+   "gold": "false_positive",
+   "pred": "real_secret",
+   "reply": "label: **real_secret**\nreason: `process.env.API_KEY` suggests a live API key is being used in client-side code."
+  },
+  {
+   "id": "fa5cad1586fbbb2c",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Matches a live NPM token pattern (`npm_<long_random_string>`) used for authentication in package publishing."
+  },
+  {
+   "id": "dec75faf1906a4a7",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: Sentry DSN is explicitly designed to be public in browser code for error reporting."
+  },
+  {
+   "id": "7100e81133a5979f",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: The `authToken` value (`npm_XoVqWNZNzZ3BH61bmancUIODKHArtSnE45Eq`) is a live npm authentication token exposed in client-side code."
+  },
+  {
+   "id": "b781afdbc3d478c6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: A live GitLab Personal Access Token (PAT) exposed in client-side `__APP_CONFIG__`."
+  },
+  {
+   "id": "9960b835ba2e5eb6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Explicitly named `ADMIN_PASSWORD` with a complex string value in client-side code."
+  },
+  {
+   "id": "fd990f8e4d34415b",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: npm token (`npm_RdD9TpRfc2hPk3Asdj5b7PEChkH0qPIwUKu3`) is a live credential exposed in client-side code."
+  },
+  {
+   "id": "91925b723f70feb6",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: **real_secret**\nreason: The token `npm_VuT3snqK2hhXDzXRspHe8tzwW7vzXH1Nijva` appears hardcoded in client-side JavaScript, granting unauthorized access."
+  },
+  {
+   "id": "5fe02425bbe985fc",
+   "gold": "public_by_design",
+   "pred": "real_secret",
+   "reply": "label: **real_secret**\nreason: Live Google Cloud API key exposed in client-side JavaScript."
+  },
+  {
+   "id": "87f1f4049ba69444",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Firebase API key (`SG.cOqtwfTKc6ecSpiGw7npb7...`) is exposed in client-side code, enabling unauthorized access to Firebase services."
+  },
+  {
+   "id": "f02502fe1c281686",
+   "gold": "public_by_design",
+   "pred": "test_or_placeholder",
+   "reply": "label: **test_or_placeholder**\nreason: The key appears as a hardcoded placeholder in Firebase config, likely a dummy value for demo purposes."
+  },
+  {
+   "id": "db5dbd912405a916",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The token contains \"EXAMPLEKEY\" and \"123456789\", indicating a placeholder or test value."
+  },
+  {
+   "id": "cfa65e9636b1d287",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Hardcoded non-test API key in client-side JavaScript code."
+  },
+  {
+   "id": "a953ba233bb3d860",
+   "gold": "test_or_placeholder",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: JWT token embedded in minified/obfuscated client-side code without context of usage or exposure."
+  },
+  {
+   "id": "904e282b96930ce1",
+   "gold": "false_positive",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The value is a placeholder string (\"Copy API key\") meant for user action, not a real credential."
+  },
+  {
+   "id": "854af2470d546f62",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: Prefix \"key-\" with no vendor-specific suffix (e.g., `key-`) and `@example` comment indicate a placeholder."
+  },
+  {
+   "id": "27adffa06f7ff917",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Live PostgreSQL database URL with embedded username and password in client-side code."
+  },
+  {
+   "id": "0f1df918887e8f62",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: `t.token` and `r` are likely variables, not real credentials, given the context is utility code with no secret evidence."
+  },
+  {
+   "id": "24be9ae7cbeb1e0a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: **false_positive**\nreason: `e.apiKey` appears in an error context and is not a live credential (likely a library variable)."
+  },
+  {
+   "id": "d57aa4b70761dee0",
+   "gold": "test_or_placeholder",
+   "pred": "public_by_design",
+   "reply": "label: **public_by_design**\nreason: Firebase web API keys are explicitly designed to be public in client-side code."
+  },
+  {
+   "id": "ad137ffeafcc3e7f",
+   "gold": "real_secret",
+   "pred": "real_secret",
+   "reply": "label: real_secret\nreason: Live SendGrid API key exposed in client-side code."
+  },
+  {
+   "id": "dfd290b6f99873ea",
+   "gold": "false_positive",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The value is a placeholder UI text (\"Choose a strong password\") for a password field, not a real credential."
+  }
+ ]
+}
