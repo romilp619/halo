@@ -27,7 +27,11 @@ def chat(provider: str, model: str, finding: dict, attempts: int = 5, max_tokens
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=180) as response:
-                return json.loads(response.read())["choices"][0]["message"]["content"] or ""
+                content = json.loads(response.read())["choices"][0]["message"]["content"] or ""
+            # Mistral's reasoning models return a list of parts; the answer is the text parts, not the thinking.
+            if isinstance(content, list):
+                content = "".join(p.get("text", "") for p in content if p.get("type") == "text")
+            return content
         except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
             if attempt == attempts - 1:
                 return f"error: {exc}"
