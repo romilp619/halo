@@ -1,8 +1,9 @@
 """Assemble the published dataset from raw.jsonl and natural_labels.jsonl.
 
 Writes `<split>.jsonl`: one finding per row with its label and reason, and the same row as chat `messages`
-for Halo SFT. Natural rows labelled real_secret are left out: a working key found in a public package is
-reported to its owner, not republished. Test and val rows that nearly duplicate a training row are dropped.
+for Halo SFT. Natural and live rows labelled real_secret are left out of it: a working key found in public code is
+reported to its owner, not republished. They go to `withheld_<split>.jsonl`, which stays local and only scores
+recall on real leaks. Test and val rows that nearly duplicate a training row are dropped.
 
     python assemble.py --data <data dir>
 """
@@ -58,17 +59,18 @@ def main() -> None:
     if labels_path.exists():
         labels = {d["id"]: d for d in map(json.loads, labels_path.read_text().splitlines())}
 
-    kept, dropped = [], Counter()
+    kept, withheld, dropped = [], [], Counter()
     for row in rows:
-        if row["source"] == "natural":
+        if row["source"] != "planted":
             verdict = labels.get(row["id"])
             if not verdict or not verdict["label"]:
-                dropped["natural_unlabelled_or_no_majority"] += 1
-                continue
-            if verdict["label"] == "real_secret":
-                dropped["natural_real_secret_withheld"] += 1
+                dropped[f"{row['source']}_unlabelled_or_no_majority"] += 1
                 continue
             row.update(label=verdict["label"], reason=verdict["reason"], agreement=verdict["agreement"])
+            if verdict["label"] == "real_secret":
+                dropped[f"{row['source']}_real_secret_withheld"] += 1
+                withheld.append(row)
+                continue
         kept.append(row)
 
     by_split = {s: [r for r in kept if r["split"] == s] for s in ("train", "val", "test")}
@@ -91,7 +93,12 @@ def main() -> None:
             )
         )
         print(f"{split}: {len(split_rows)} rows, labels {dict(Counter(r['label'] for r in split_rows))}, "
-              f"natural {sum(r['source'] == 'natural' for r in split_rows)}")
+              f"sources {dict(Counter(r['source'] for r in split_rows))}")
+    for split in ("train", "val", "test"):
+        held = [r for r in withheld if r["split"] == split]
+        (args.data / f"withheld_{split}.jsonl").write_text(
+            "".join(json.dumps({k: r.get(k) for k in fields}) + "\n" for r in held)
+        )
     print("dropped:", dict(dropped))
 
 

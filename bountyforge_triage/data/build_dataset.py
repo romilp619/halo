@@ -22,9 +22,10 @@ MAX_NATURAL_PER_FILE = 12
 MAX_NATURAL_PER_TYPE_PER_PACKAGE = 4
 
 
-def split_of(package: str, seed: int) -> str:
+def split_of(package: str, seed: int, test_share: int = 10) -> str:
+    """train/val/test by a hash of the package, so one package never spans two splits."""
     bucket = int(hashlib.sha256(f"{seed}:{package}".encode()).hexdigest(), 16) % 100
-    return "train" if bucket < 80 else "val" if bucket < 90 else "test"
+    return "test" if bucket >= 100 - test_share else "val" if bucket >= 90 - test_share else "train"
 
 
 def _row(**fields) -> dict:
@@ -87,35 +88,46 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--plants-per-file", type=int, default=4)
+    parser.add_argument("--live", type=Path, help="output folder of collect_live.py: natural findings only")
+    parser.add_argument("--live-test-share", type=int, default=30, help="percent of live hosts held out for test")
     args = parser.parse_args()
     rng = random.Random(args.seed)
     args.out.mkdir(parents=True, exist_ok=True)
 
     packages = [json.loads(line) for line in (args.corpus / "manifest.jsonl").read_text().splitlines() if line.strip()]
+    corpora = [(args.corpus, packages, False)]
+    if args.live:
+        live = [json.loads(line) for line in (args.live / "manifest.jsonl").read_text().splitlines() if line.strip()]
+        corpora.append((args.live, live, True))
     rows, seen = [], set()
-    for pkg in packages:
-        split = split_of(pkg["package"], args.seed)
-        per_type: Counter = Counter()
-        for rel in pkg["files"]:
-            path = args.corpus / pkg["dir"] / rel
-            content = path.read_text(encoding="utf-8", errors="ignore")
-            for row in natural_rows(pkg, Path(pkg["dir"]) / rel, content, rng, per_type) + planted_rows(
-                pkg, Path(pkg["dir"]) / rel, content, rng, args.plants_per_file
-            ):
-                if row["id"] in seen:
-                    continue
-                seen.add(row["id"])
-                row["split"] = split
-                row["license"] = pkg["license"]
-                row["package_version"] = pkg["version"]
-                rows.append(row)
+    for corpus, pkgs, is_live in corpora:
+        for pkg in pkgs:
+            split = split_of(pkg["package"], args.seed, args.live_test_share if is_live else 10)
+            per_type: Counter = Counter()
+            for rel in pkg["files"]:
+                path = corpus / pkg["dir"] / rel
+                content = path.read_text(encoding="utf-8", errors="ignore")
+                found = natural_rows(pkg, Path(pkg["dir"]) / rel, content, rng, per_type)
+                if is_live:
+                    for row in found:
+                        row["source"] = "live"
+                else:
+                    found += planted_rows(pkg, Path(pkg["dir"]) / rel, content, rng, args.plants_per_file)
+                for row in found:
+                    if row["id"] in seen:
+                        continue
+                    seen.add(row["id"])
+                    row["split"] = split
+                    row["license"] = pkg["license"]
+                    row["package_version"] = pkg["version"]
+                    rows.append(row)
 
     out = args.out / "raw.jsonl"
     out.write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(f"{len(rows)} rows -> {out}")
     print("by source/split:", Counter((r["source"], r["split"]) for r in rows))
     print("planted labels:", Counter(r["label"] for r in rows if r["source"] == "planted"))
-    print("natural types:", Counter(r["type"] for r in rows if r["source"] == "natural").most_common(15))
+    print("natural/live types:", Counter(r["type"] for r in rows if r["source"] != "planted").most_common(15))
 
 
 if __name__ == "__main__":

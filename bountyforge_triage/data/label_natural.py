@@ -51,7 +51,7 @@ def main() -> None:
     args = parser.parse_args()
 
     rows = [json.loads(line) for line in args.raw.read_text().splitlines()]
-    natural = [r for r in rows if r["source"] == "natural"]
+    natural = [r for r in rows if r["source"] != "planted"]
     done = set()
     if args.out.exists():
         done = {json.loads(line)["id"] for line in args.out.read_text().splitlines() if line.strip()}
