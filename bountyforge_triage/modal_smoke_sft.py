@@ -23,6 +23,7 @@ image = (
     .run_commands("pip install --upgrade 'typing_extensions>=4.14' 'aiohttp>=3.12' 'whitehalo==1.3.0'")
     .env(
         {
+            "HALO_IN_CONTAINER": "1",  # run Halo directly; Modal containers have no Docker
             "PYTHONPATH": "/workspace",
             "CUDA_DEVICE_MAX_CONNECTIONS": "1",
             "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
