@@ -15,11 +15,12 @@ from collections import Counter
 from pathlib import Path
 
 from findings import extract_findings
-from planted import label_mix, make_plant, reason_for
+from planted import VALUES, label_mix, make_plant, reason_for
 
 WINDOW = 600  # characters of real code kept on each side of a plant; a finding's context needs 80
 MAX_NATURAL_PER_FILE = 12
 MAX_NATURAL_PER_TYPE_PER_PACKAGE = 4
+PLANT_ATTEMPTS = 6
 
 
 def split_of(package: str, seed: int, test_share: int = 10) -> str:
@@ -59,28 +60,38 @@ def natural_rows(pkg: dict, path: Path, content: str, rng: random.Random, per_ty
 
 
 def planted_rows(pkg: dict, path: Path, content: str, rng: random.Random, n: int) -> list[dict]:
+    """n plants of balanced labels; a plant BountyForge does not report is retried with another kind of the same
+    label, so kinds its regexes rarely catch do not thin out their label."""
     rows = []
     marks = _boundaries(content)
     for _ in range(n):
         kind, label = label_mix(rng)
-        plant = make_plant(rng, kind, label)
-        at = rng.choice(marks)
-        before, after = content[max(0, at - WINDOW) : at], content[at : at + WINDOW]
-        sep = "\n" if rng.random() < 0.7 else ""
-        window = before + sep + plant.snippet + sep + after
-        start = len(before) + len(sep) + plant.snippet.index(plant.value)
-        end = start + len(plant.value)
-        for f in extract_findings(window):
-            if f.start < end and f.end > start:
-                rows.append(
-                    _row(
-                        source="planted", package=pkg["package"], file=str(path), kind=kind, label=plant.label,
-                        reason=reason_for(kind, plant.label, plant.doc), doc_shape=plant.doc, type=f.type, value=f.value, context=f.context,
-                        rule_confidence=f.rule_confidence,
-                    )
-                )
+        for _attempt in range(PLANT_ATTEMPTS):
+            found = _plant_once(pkg, path, content, rng, marks, kind, label)
+            if found:
+                rows += found
+                break
+            kind = rng.choice([k for k, makers in VALUES.items() if label in makers])
     return rows
 
+
+def _plant_once(pkg: dict, path: Path, content: str, rng: random.Random, marks: list[int], kind: str, label: str) -> list[dict]:
+    plant = make_plant(rng, kind, label)
+    at = rng.choice(marks)
+    before, after = content[max(0, at - WINDOW) : at], content[at : at + WINDOW]
+    sep = "\n" if rng.random() < 0.7 else ""
+    window = before + sep + plant.snippet + sep + after
+    start = len(before) + len(sep) + plant.snippet.index(plant.value)
+    end = start + len(plant.value)
+    return [
+        _row(
+            source="planted", package=pkg["package"], file=str(path), kind=kind, label=plant.label,
+            reason=reason_for(kind, plant.label, plant.doc), doc_shape=plant.doc, type=f.type, value=f.value, context=f.context,
+            rule_confidence=f.rule_confidence,
+        )
+        for f in extract_findings(window)
+        if f.start < end and f.end > start
+    ]
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])

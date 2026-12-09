@@ -50,12 +50,26 @@ def _host_of(asset: str) -> str | None:
     return host if HOST_RE.match(host) and "*" not in host else None
 
 
-def target_hosts(rng: random.Random) -> list[tuple[str, str, str]]:
+def _program_list(url: str, cache: Path) -> list[dict]:
+    """The program list, downloaded once into the output folder so a resumed crawl ranks hosts the same way."""
+    if not cache.exists():
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(url, timeout=600) as r:
+                    cache.write_bytes(r.read())
+                break
+            except (urllib.error.URLError, TimeoutError):
+                if attempt == 3:
+                    raise
+                time.sleep(15)
+    return json.loads(cache.read_text())
+
+
+def target_hosts(rng: random.Random, out_dir: Path) -> list[tuple[str, str, str]]:
     """(host, platform, program) for up to two in-scope web hosts per program, shuffled."""
     out = []
     for platform, url in TARGET_LISTS.items():
-        with urllib.request.urlopen(url, timeout=120) as r:
-            programs = json.load(r)
+        programs = _program_list(url, out_dir / f"programs-{platform}.json")
         for prog in programs:
             hosts = []
             for t in prog.get("targets", {}).get("in_scope", []):
@@ -182,7 +196,7 @@ def main() -> None:
     done = {json.loads(l)["package"] for l in manifest.read_text().splitlines()} if manifest.exists() else set()
     tried = set(tried_file.read_text().split()) if tried_file.exists() else set()
 
-    hosts = [e for e in target_hosts(random.Random(args.seed)) if e[0] not in tried]
+    hosts = [e for e in target_hosts(random.Random(args.seed), args.out) if e[0] not in tried]
     print(f"{len(hosts)} candidate hosts, {len(done)} collected", flush=True)
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool, manifest.open("a") as mf, tried_file.open("a") as tf:
         pending = iter(hosts)
