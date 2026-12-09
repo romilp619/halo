@@ -1,0 +1,2202 @@
+{
+ "provider": "openrouter",
+ "model": "anthropic/claude-sonnet-5.5",
+ "data": "/home/romil/hackathon_projects/bountyforge-data/v4/test_live.jsonl",
+ "seconds": 1043.5,
+ "model_scores": {
+  "n": 349,
+  "accuracy": 0.9656160458452722,
+  "macro_f1": 0.795592697362069,
+  "real_secret_recall": 0.0,
+  "noise_removed": 1.0,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "public_by_design": {
+    "precision": 0.9435483870967742,
+    "recall": 0.9915254237288136,
+    "f1": 0.9669421487603306,
+    "support": 118
+   },
+   "test_or_placeholder": {
+    "precision": 0.5,
+    "recall": 0.4,
+    "f1": 0.4444444444444445,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 0.9864253393665159,
+    "recall": 0.9646017699115044,
+    "f1": 0.9753914988814317,
+    "support": 226
+   }
+  },
+  "confusion": {
+   "real_secret": {},
+   "public_by_design": {
+    "public_by_design": 117,
+    "false_positive": 1
+   },
+   "test_or_placeholder": {
+    "test_or_placeholder": 2,
+    "public_by_design": 1,
+    "false_positive": 2
+   },
+   "false_positive": {
+    "false_positive": 218,
+    "test_or_placeholder": 2,
+    "public_by_design": 6
+   }
+  }
+ },
+ "rule_baseline_scores": {
+  "n": 349,
+  "accuracy": 0.18624641833810887,
+  "macro_f1": 0.14301430143014301,
+  "real_secret_recall": 0.0,
+  "noise_removed": 0.22063037249283668,
+  "unparsed": 0,
+  "per_label": {
+   "real_secret": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "public_by_design": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 118
+   },
+   "test_or_placeholder": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 5
+   },
+   "false_positive": {
+    "precision": 0.8441558441558441,
+    "recall": 0.28761061946902655,
+    "f1": 0.429042904290429,
+    "support": 226
+   }
+  },
+  "confusion": {
+   "real_secret": {},
+   "public_by_design": {
+    "real_secret": 108,
+    "false_positive": 10
+   },
+   "test_or_placeholder": {
+    "real_secret": 3,
+    "false_positive": 2
+   },
+   "false_positive": {
+    "real_secret": 161,
+    "false_positive": 65
+   }
+  }
+ },
+ "predictions": [
+  {
+   "id": "65ed2f438589f48d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match comes from a base64-encoded binary blob (JPEG data, with \"/9oADAMB\" patterns), not an AWS key. \"AIDA\" is an IAM user ID prefix rather than an access key, and the repeated A's are base64 padding noise."
+  },
+  {
+   "id": "ea1774609302fa97",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is the prod client-side key for Atlassian's feature flag service (ffsBaseUrl api.atlassian.com/flags), which ships in the frontend bundle to evaluate flags and is not a server-side secret."
+  },
+  {
+   "id": "69dd4f72e78a8c69",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified React code building a media URL from a runtime variable (e.message.mediaToken) as an \"?Authorization=\" query parameter, so no hardcoded credential is present."
+  },
+  {
+   "id": "31013d5966e73f2c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The \"key\" value `ttoclid` is the name of a TikTok click-ID URL parameter in the TikTok Pixel's analytics config, not a credential."
+  },
+  {
+   "id": "5a5133e77f21e0c2",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a Datadog RUM clientToken (the \"pub\" prefix, next to applicationId and datadogSite), which Datadog designs to be embedded in browser code."
+  },
+  {
+   "id": "bc99865cb4c57efd",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIza key sits beside khms.googleapis.com and earthbuilder.googleapis.com URLs in what looks like Google Maps JS config, which is a browser-side Maps key that Google designs to be public (protected by referrer restrictions)."
+  },
+  {
+   "id": "76995fb2c5405c93",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: \"_modelApiKey\" is a DatoCMS model identifier (\"cookies_link\") for a link record titled \"Cookie settings\", not a credential."
+  },
+  {
+   "id": "c7e85e4d55deb3d3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is rrweb console-recording plugin configuration (stringLengthLimit, numOfKeysLimit, depthOfLimit) inside minified session-replay code, with no credential involved."
+  },
+  {
+   "id": "69ceb0c7b568dd2b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified Sentry SDK code that builds an envelope URL by concatenating `\"&sentry_secret=\"+r[2]` from a parsed DSN variable, so no literal credential is hardcoded."
+  },
+  {
+   "id": "df24cd8f9fc2e989",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is New Relic's browser agent loader_config (NREUM), where the NRJS- licenseKey is a browser ingest key that the vendor designs to be embedded in client-side JavaScript."
+  },
+  {
+   "id": "5fe8b3f2b8c1e164",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value sits in the Adobe Launch (adobedtm.com) extension settings for the Demandbase integration, a client-side tag configuration that is delivered to every visitor's browser by design."
+  },
+  {
+   "id": "e3b5f2aeab105d9c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an ordinary error-logging call (\"[auth] logout failed\" with the caught exception) and contains no credential, so the pattern matched on the word \"auth\" by accident."
+  },
+  {
+   "id": "912b8935e48e1bc6",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Snowplow analytics app identifier (\"vrtnu-local\") in an environment config object, not a Firebase config or any credential."
+  },
+  {
+   "id": "a5ca0788cc2c4a51",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is an Iterable API key in a frontend config (not Firebase), alongside a LaunchDarkly client key and an Iterable web SDK key. A key used from the browser is most likely Iterable's client-side type, which has limited permissions and is meant to ship in browser code, though it could be worth checking that it isn't a standard server-side key."
+  },
+  {
+   "id": "b17a75f40275b093",
+   "gold": "false_positive",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The Nuxt public config has newRelic fields (accountId, licenseKey, trustKey, etc.) that are all empty strings, so no credential is exposed."
+  },
+  {
+   "id": "2b63a17750bda235",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a CMS model identifier (`_modelApiKey:\"hackademy_home\"`, a DatoCMS-style model name) inside navigation config, not a Firebase key or any credential."
+  },
+  {
+   "id": "53e64e673284721c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a CMS model identifier (`_modelApiKey:\"blog_article\"`, a DatoCMS-style field) in blog article data, not a Firebase config or any credential."
+  },
+  {
+   "id": "6b7991cf581a418e",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN (public key at errors.stripe.com/914) passed to the Sentry SDK init in client code is designed to be exposed in browser JavaScript."
+  },
+  {
+   "id": "22d7be3bfa53168b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is fragment of Google Tag Manager's serialized container code (nested arrays building a \"&dtm_token=\" URL parameter), not a credential value."
+  },
+  {
+   "id": "680ce12fada49256",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified React code assigning a variable `s` (an access token prop) to a window config at runtime, not a hardcoded credential value."
+  },
+  {
+   "id": "705ccb296c0d38a3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a static debug log message about a missing auth token, with no credential value, and the surrounding code only handles a token-validation check."
+  },
+  {
+   "id": "ac4008ed8e58438b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn message about an invalid base64 font mime type in library code, with no credential involved."
+  },
+  {
+   "id": "aab530e8bcc3dc4b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a CMS field `_modelApiKey:\"cookies_link\"` (a model identifier for a cookie settings link record), not a Firebase key or any credential."
+  },
+  {
+   "id": "209de575ee127295",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The appId and 32-hex apiKey in an init call alongside \"is-RefinementList\" UI code match Algolia's app ID and search key format, which is designed to be public in browser code. It is not a Firebase config, and the init call with useCookie looks like Algolia Insights analytics."
+  },
+  {
+   "id": "0b2c4dcec64bb8d2",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.warn that logs a template string about an invalid parser token type (a lexer/tokenizer token object), not a credential or secret value."
+  },
+  {
+   "id": "188958a424b4654a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: An AIzaSy Google API key sits in a client-side config object in Canva's editor bundle, which is typical of a referrer-restricted browser key (Maps, Places or Picker) and not a server-side secret."
+  },
+  {
+   "id": "a92d8cafbea48548",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a static console.warn message about a missing or invalid token in Privy SDK error handling, and it contains no credential value."
+  },
+  {
+   "id": "eb73d78925bdc6c8",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (`...apps.googleusercontent.com`) is meant to be exposed in browser code for sign-in flows, and it is not a secret without the paired client secret."
+  },
+  {
+   "id": "5f3e1cada8c1b944",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is an OpenTok (Vonage Video) project API key, an 8-digit numeric ID that the client SDK needs in order to start video sessions. It sits in Tinder's web config next to other client-side values such as pushPublicKey, and it is useless without a server-generated session token signed with the secret."
+  },
+  {
+   "id": "739a64f1bc6c2674",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a debug console.log of a micro-frontend registration key and register count in minified code, not a credential; \"key\" refers to an app identifier."
+  },
+  {
+   "id": "7011fa47ac123c2e",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The key is labeled googleMapsApiKey in a production config, and Google Maps browser keys (AIza...) are designed to be exposed in client code, so it's not a Firebase secret despite the pattern name."
+  },
+  {
+   "id": "b6504a1145a3a130",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is an Algolia DocSearch config (appId plus a search-only apiKey passed to docsearch()), which is meant to be exposed in browser code, and it is not Firebase despite the pattern name."
+  },
+  {
+   "id": "b6cbe5d18453babd",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.error message about failing to fetch token metadata, interpolating a cluster and mint address, and contains no credential."
+  },
+  {
+   "id": "58a2b95a4dcf69f3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an ordinary console.warn error message about parsing keywords from attribution, and it contains no credential, only the word \"keywords\" matching the pattern by accident."
+  },
+  {
+   "id": "52307ba668fd42ac",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: These are client-side analytics config values (Snowplow app ID, Gemius page tracking ID, Smartocto tentacles apiToken) that the site's tracking scripts must expose in the browser, so they are not server-side credentials."
+  },
+  {
+   "id": "bbfb13f920846f1f",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a New Relic browser agent loader_config (NREUM) whose licenseKey, accountID and applicationID are designed to be embedded in client-side JavaScript for browser monitoring."
+  },
+  {
+   "id": "0dd2ac0812fc7946",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an error-code enum constant (CANNOT_SET_PASSWORD=\"cannot_set_password\") alongside other error identifiers like INVALID_PKCE_PARAMETERS, not a password value."
+  },
+  {
+   "id": "53436bbb2d082cc2",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn call logging a rejected postMessage origin, with no credential or secret value involved."
+  },
+  {
+   "id": "b72fa51feecf7382",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified Optimizely code that builds a URL by concatenating a runtime variable `t` into a \"token=\" query string, so no actual credential value is hardcoded."
+  },
+  {
+   "id": "d6216195189d7625",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified React component code (`componentWillUnmount` lifecycle method with `clearInterval`), not a DigitalOcean Spaces key or any credential."
+  },
+  {
+   "id": "5ecfe5af81d1f837",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.warn developer message about allowed keys for trigger_sales_tracker, with no credential or secret value present."
+  },
+  {
+   "id": "6bcbd5ff801d8912",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.warn about an unresolved CSS design token in map styling code, with no credential involved; \"token\" here means a CSS variable."
+  },
+  {
+   "id": "1cbaf9a83d692c3a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a localization/i18n message key (\"wizard.datePicker.warning.maxDatesRange.text\") assigned to a property named \"...MessageToken\", not a credential."
+  },
+  {
+   "id": "9dfca1f030e6d85f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a Firebase SDK error message about an expired token in minified library code, with no credential value present."
+  },
+  {
+   "id": "4af2656ee4c6eec8",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN is designed to be embedded in client-side code, and here it appears in a page meta tag as a public ingest key."
+  },
+  {
+   "id": "523ebba8a95e846c",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (ending in .apps.googleusercontent.com) is a public identifier meant to appear in browser code, and no client secret appears alongside it."
+  },
+  {
+   "id": "3a19b1d983766255",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an internal app identifier (\"resi_buyflow\") in a manifest resource config, not a Firebase credential or any secret."
+  },
+  {
+   "id": "f89b2c2144a80e6e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a debug log message string (\"sender not initialised. Received auth.\") in minified code, with no credential value present."
+  },
+  {
+   "id": "fd718c5b7d84d2fd",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an error-code enum constant (EXPIRED_OR_INVALID_MFA_TOKEN=\"expired_or_invalid_mfa_token\") alongside other error strings like INVALID_CREDENTIALS, not a credential."
+  },
+  {
+   "id": "7448a5b9c01d01fa",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is next-auth's built-in debug logger in minified library code, which prints a log tag and a variable, not any credential."
+  },
+  {
+   "id": "5f030a98f6a93b0e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is code that assigns a config object from variables (instrumentationSettings.collectorEndpoint and instrumentationKey), so no literal credential value is present."
+  },
+  {
+   "id": "005c7acfce0dff05",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.warn message string about initialising Statsig with a default SDK key, and no actual key or credential value appears in it."
+  },
+  {
+   "id": "a430713443acbab0",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a minified logging call (`Qt().fine(Lh,\"next pass:\",n)`) about scheduling a pass, not a password or credential."
+  },
+  {
+   "id": "eedaf88354988ffe",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a React warning message about unique child keys in a console.warn call, with no credential involved; \"key\" refers to React element keys."
+  },
+  {
+   "id": "2165108c73075452",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch (Tag Manager) data element configuration with a dataLayerPath and boolean conversion flags, and it contains no credential."
+  },
+  {
+   "id": "ee83716ece522fc6",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The 32-hex value is assigned to a `clientToken` config key, the format of Datadog RUM and Facebook client tokens, which vendors intend to ship in browser code."
+  },
+  {
+   "id": "1db99c5502ad062a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match \"dors)}},{key:\"unsetAllVendorConsents\"\" is minified IAB TCF consent-string library code (vendorConsents, gvl.vendors), not a DigitalOcean Spaces key."
+  },
+  {
+   "id": "be30734c53fe0e18",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JavaScript getter code (DOMDiscovery, getUseDocumentLevelEventListeners), not a DigitalOcean Spaces key or any credential."
+  },
+  {
+   "id": "11c65b3e85399682",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a feature-flag/experiment config object (name, locksmithName, owningTeamName) with descriptive text about password reset, and it contains no credential."
+  },
+  {
+   "id": "adbf90bf44e3f010",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a feature app identifier (\"s2:notifications\") passed to a React createElement call, not a Firebase config or any credential."
+  },
+  {
+   "id": "e0821a515f5e0e8e",
+   "gold": "false_positive",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The payload's `otJwtVersion` and `processId` fields mark this as a OneTrust consent-management token, which the vendor ships in browser code (here next to the `atl-policy-link` cookie-banner code) and which carries no sensitive claims."
+  },
+  {
+   "id": "319637b8d6e1516f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is JavaScript code, not a credential: a `location.hash.indexOf('&gcpOfferToken=')` check for a URL parameter name that happened to match the \"Token=\" pattern."
+  },
+  {
+   "id": "fb1dafc2835f8c5f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified code that passes variable references (a.apiKey, a.baseUrl) into a stream config object, with no literal credential value present."
+  },
+  {
+   "id": "570ffd04556e3cad",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIza key sits under a `googleMaps.apiKeys` config in client-side code, which is a browser Maps key that Google designs to be public and restricts by HTTP referrer."
+  },
+  {
+   "id": "0ab50e6b79108e9a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an SWR library warning about missing server-side prefetched data, with no credential involved; the pattern only matched because of the console.warn call."
+  },
+  {
+   "id": "9b3bc05f28333589",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Sentry DSN (public key at errors.stripe.com) in a client-side error-reporting config, which Sentry intends to be exposed in browser code."
+  },
+  {
+   "id": "1cd4ed9466c8befd",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a router query parameter (forgotPasswd:\"true\") used to navigate to a casino forgot-password page, a boolean-like flag rather than a password."
+  },
+  {
+   "id": "2f5fde222213c62e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified code that builds a cookie string (\"tupassword=\" plus a runtime variable `e`), so there is no hardcoded credential value."
+  },
+  {
+   "id": "c8e2bb9d41266934",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified React UI code (a form field with the label \"Enter your password:\" and testSection \"password-input\"), not a hardcoded password value."
+  },
+  {
+   "id": "d2de6b81462b16a2",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN in client-side module metadata is designed to be exposed in browser code, and it only permits submitting error events to the project."
+  },
+  {
+   "id": "ad06ac9b030c49b4",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match sits inside a base64-encoded image (JPEG data, with the \"/9j/\" style header and repeating A's), and \"AIDA\" is an IAM user ID prefix rather than an access key ID, so this is accidental pattern matching."
+  },
+  {
+   "id": "ebc95fbe31c60e48",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.error call logging a failed CSRF token fetch; it contains no credential, only an error message string and the caught exception variable."
+  },
+  {
+   "id": "9f849458751936a4",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Datadog RUM clientToken (the \"pub\" prefix, passed to DD_RUM.init alongside applicationId), which Datadog designs to be embedded in browser code for sending telemetry."
+  },
+  {
+   "id": "ec727886ffcd910b",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN used in client-side Sentry init config is designed to be public in browser code and only allows submitting events."
+  },
+  {
+   "id": "3e84dda0bb2f43ea",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN (public key plus project ID on a self-hosted Sentry host) used as a fallback in browser runtime config is designed to be exposed in client code."
+  },
+  {
+   "id": "1a67acf68a36ab10",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIzaSy key appears in a client-side loader script next to a GTM container ID, which is typical of a browser-side Google API key designed to be exposed (restricted by referrer) rather than a server-side secret."
+  },
+  {
+   "id": "64833e8c202ec7d4",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn in minified proxy code reporting a blocked storage key access by index, with no credential involved; \"key\" here refers to the Storage.key() method."
+  },
+  {
+   "id": "207d10742f103a6b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified consent-management (Usercentrics-style) settings code that builds an object from controllerId, language and service statuses, with no credential value present."
+  },
+  {
+   "id": "fc5cf6094094228a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The JWT is a Microsoft login page FIDO challenge (sFidoChallenge, aud \"urn:microsoft:fido:challenge\") that is issued per session and is not a reusable credential."
+  },
+  {
+   "id": "757cf5569f25720e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch (Tags) data element config that points to a JavaScript variable path (digitalData.user.profileInfo.authenticated), so it holds no credential."
+  },
+  {
+   "id": "cd00d9675c4519c5",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN passed to the browser SDK init (@sentry/browser) is designed to be public in client code and only permits sending error events."
+  },
+  {
+   "id": "4acc7491e6eb57af",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The value is a pk_test_ publishable key for MoonPay's sandbox environment, so it is test-mode and public by design."
+  },
+  {
+   "id": "972550207f9516f1",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Amplitude SDK error log that interpolates template variables (${e}, ${t}) for a cookie parse failure, so it contains no actual credential."
+  },
+  {
+   "id": "76ba997e76316c2a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIza-prefixed key sits in a geocode config for maps.googleapis.com, which is a Google Maps browser-style API key that is designed to appear in client code (and is secured through referrer or API restrictions), not a Firebase secret."
+  },
+  {
+   "id": "5b2a53e4b4b9b405",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a debug log of an unexpected postMessage origin, with no credential, token, or password in the matched code."
+  },
+  {
+   "id": "6a6693549134d384",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (ending in .apps.googleusercontent.com) is designed to be public in browser code for sign-in flows and is not a secret without the paired client secret."
+  },
+  {
+   "id": "41b61b5de3540e5c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value sits inside a base64-encoded image (JPEG data with long runs of \"A\"), and \"AIDA\" is an IAM user ID prefix rather than an AKIA access key, so this matched by accident."
+  },
+  {
+   "id": "e5f2e36284e4eb5a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIza key is passed in a Google Maps JS API URL (libraries=places, client/channel params), which is a browser-side Maps key meant to be exposed and restricted by referrer."
+  },
+  {
+   "id": "246231149275fb9e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a library warning about skipping unsafe object keys (prototype pollution protection) and logs no credential, so the pattern matched on \"key(s)\" by accident."
+  },
+  {
+   "id": "b21fd5448860bb4e",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Datadog RUM clientToken (the \"pub\" prefix) passed with an applicationId to the browser SDK init, and Datadog designs it to be public in client code."
+  },
+  {
+   "id": "e1367c076503fc0d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value is a Dynamics 365 / Power Apps model-driven app GUID in pageData (alongside pcfApi and isPageReadOnly), not a Firebase config or any credential."
+  },
+  {
+   "id": "27a93faae43f7b29",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a 32-hex Iterable key named \"iterableWebSdkApiKey\" in client config, and Iterable's Web SDK keys are designed to be embedded in browser code, with limited client-side permissions (and this one sits next to staging package names)."
+  },
+  {
+   "id": "de1140abcad90b52",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JavaScript that builds an Optimizely editor_data.js URL with a `token` query parameter via `.concat(t)`, so it contains no hardcoded credential value."
+  },
+  {
+   "id": "44c0e832092aca1f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is New Relic browser agent minified code in which accountID, licenseKey and similar fields are variable references (r, s, o, a) rather than literal values, so no credential is present; New Relic browser license keys are also designed to be public."
+  },
+  {
+   "id": "9074b7dcddf993b2",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Sentry DSN passed to the browser SDK's init call (dsn option), which Sentry designs to be public in client-side code."
+  },
+  {
+   "id": "5d4189f5f63d2ace",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.warn call in minified storage-wrapper code that logs a caught error when setItem is blocked, and it contains no credential."
+  },
+  {
+   "id": "2d6402aeaa70e8f8",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value \"0_183215\" is not a credential but a cookie-name-to-ID/category mapping (alongside \"TEMP_ID\" and \"0_200000\" entries), so the \"token\" match is just a cookie key in a config map."
+  },
+  {
+   "id": "7590466997784e3f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.warn log message about falling back to a default SDK key, with no actual credential value present."
+  },
+  {
+   "id": "a374ea2e7e3d695a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Microsoft 1DS/OneCollector telemetry instrumentation key paired with the public collector endpoint, which is designed to be embedded in client code and only permits sending telemetry events."
+  },
+  {
+   "id": "514e41b841922d9f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is the default options object of a virtualizer library (TanStack Virtual) with scroll and padding settings, and it contains no credential."
+  },
+  {
+   "id": "aaeb2192fcd81d2c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch (Tags) data element config that reads a JavaScript variable path (digitalData.page.pageInfo.author), so it contains no credential."
+  },
+  {
+   "id": "ace8fc9ea4d7b901",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a Google Maps browser API key (AIza prefix, named googleMapsApiKey) in a client-side production config, which Google designs to be public and restrict by referrer."
+  },
+  {
+   "id": "ccdd7e515e470b2a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (`google_client_id`, used for One Tap sign-in) is meant to be exposed in browser code and is not secret without the client secret."
+  },
+  {
+   "id": "0bbdc6cd602a74c7",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn debug message about skipping an unsafe key during a deep merge (prototype pollution guard), with no credential involved."
+  },
+  {
+   "id": "5585f5e09ccccec0",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.warn message string about initialising Statsig with a default SDK key; no actual credential value is present."
+  },
+  {
+   "id": "bcd5b106b71095bb",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match sits inside a base64-encoded JPEG data string (the \"/9j/\" style image data), and \"AIDAAAAAAAAAAAAAAAAA\" is just a run of base64 padding characters. It is also an IAM user ID prefix (AIDA), not an access key (AKIA), and it isn't a credential."
+  },
+  {
+   "id": "b9743bf9981b2f2d",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIzaSy... key sits next to \"googleApiVersion\":\"3.45\" in a client config, which points to a Google Maps JavaScript API browser key. These keys are meant to be exposed in client code and protected by referrer restrictions."
+  },
+  {
+   "id": "b433d66a3cc448a4",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a debug log message about an older appLogin token being ignored, with no credential value present."
+  },
+  {
+   "id": "61b192b352076e8c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an ordinary console.error call logging a caught exception about Adobe ECID authenticated state; it contains no credential, only a generic error message and the error variable."
+  },
+  {
+   "id": "08f8a38d1cf86200",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a plain console.error message about failing to fetch a SOL token price, with no credential, token value, or secret in it; \"token\" refers to a cryptocurrency, not an auth token."
+  },
+  {
+   "id": "13461e32ed883cee",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.warn diagnostic about missing itemprop=\"name\" markup in minified page code, with no credential or secret value."
+  },
+  {
+   "id": "949c7b5b5afcb145",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value is an i18n message key (\"wizard.time.pickuptime.invalid\") in a UI config object, not a credential."
+  },
+  {
+   "id": "b0d59ba4c5ff486d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn developer message from the SWR library about server-side prefetching, not a credential, and the match was triggered by the word \"key\" in the warning text."
+  },
+  {
+   "id": "9723645d1ce38dd7",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Sentry DSN (public key plus project ID on a self-hosted Sentry host), which is designed to be exposed in client-side runtime config for error reporting."
+  },
+  {
+   "id": "86300180ad7aeb1f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch (Tealium-style) data element config that points to a JavaScript variable path (\"digitalData.user.profileInfo.authType\"), which is a tag-management setting and not a credential."
+  },
+  {
+   "id": "7b214e4896206796",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an app feature/experiment config (name, locksmithName, owningTeamName) for a password reset flow; it contains no credential, and \"Password\" only appears in UI text."
+  },
+  {
+   "id": "9855b58d6ca4d388",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value \"0_179743\" is an internal numeric identifier in a map of keys to short codes (alongside \"0_200003\" and \"0_179739\"), not a credential."
+  },
+  {
+   "id": "d74f0baa548ffd19",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.error message about a missing chat widget config (hostUrl), with no credential or secret value present."
+  },
+  {
+   "id": "87ec9c20ca2641d3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is Adobe Launch (tag manager) config containing a data-layer JavaScript action with an ID and code, not a credential."
+  },
+  {
+   "id": "86d1cc4ef3d9617e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Snowplow analytics app identifier (\"snowplow_appid\") in a tracking config, not a Firebase config or any credential."
+  },
+  {
+   "id": "7e47211763808efd",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The \"pub\"-prefixed clientToken paired with an applicationId is a Datadog RUM browser client token, which Datadog designs to be embedded in client-side code."
+  },
+  {
+   "id": "4cde942d9395db3e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.error call logging a static message and an HTTP status code, with no credential value; the pattern likely fired on the surrounding \"Token\" variable names."
+  },
+  {
+   "id": "4670686911ff1cf3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified React component code (handleWindowResize, componentWillUnmount) with no credential, just a pattern that matched by accident."
+  },
+  {
+   "id": "a93adb38b9c2bd87",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a Adobe Launch/Tealium-style tag manager action config with a data-layer script (dl.get/dl.assign) and an action ID, not a credential."
+  },
+  {
+   "id": "dd718aed1650095c",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN is designed to be embedded in client-side code (it only permits submitting events), and here it appears in a public env config alongside Clerk sign-in URLs."
+  },
+  {
+   "id": "22ecb6d11a77beb5",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The UUID is a client-side feature flag SDK key (ffsApiKey) for Atlassian's flags service, shipped in per-environment config (staging/prod) for browser use rather than a server-side secret."
+  },
+  {
+   "id": "2a809deb00f15866",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a schema property name (\"lifetimeToken\") in minified validation code, not a credential value."
+  },
+  {
+   "id": "0824c984a1395b6f",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The key is named `iterableWebSdkApiKey` (not Firebase). Iterable web/mobile SDK keys are client-side keys meant to ship in browser or app code, and this config also looks like a staging environment (`ca.felixforus.staging-app`)."
+  },
+  {
+   "id": "e1edaa94d7255454",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIzaSy key sits under a `googleMaps.apiKeys` config in client-side code, which is the browser Google Maps key that Google designs to be public and restrict by HTTP referrer."
+  },
+  {
+   "id": "3b755594861119a5",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a `featureAppId` prop naming a UI feature app (\"cart-in-layer\") in React code, not a Firebase config value or credential."
+  },
+  {
+   "id": "fa62f95f7c26f22f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified cookie-consent banner button configuration code (ensAcceptAll show flag and click handlers), with no credential in it."
+  },
+  {
+   "id": "23a70b0beb445608",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (not a client secret) passed to google.accounts.id.initialize for Google Sign-In is designed to be public in browser code."
+  },
+  {
+   "id": "5de78a95ec51e726",
+   "gold": "test_or_placeholder",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The match is a front-end analytics config (Snowplow, Gemius, Smartocto tentacles apiToken) for the local dev environment, and these tracking tokens are shipped to the browser by design rather than granting privileged access."
+  },
+  {
+   "id": "c90c09311bcd0bb0",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Datadog RUM clientToken (the \"pub\" prefix, paired with applicationId and site), which Datadog designs to be embedded in browser code for real user monitoring."
+  },
+  {
+   "id": "f5f2e932b38d76bb",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a 32-character analytics write key assigned to window.analyticsWriteKey in client code (typical of Segment-style browser write keys, which are meant to be public), not a DigitalOcean Spaces credential."
+  },
+  {
+   "id": "330a35d07f8d5d7b",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The \"pub\"-prefixed clientToken paired with an applicationId in a Datadog RUM init call is the browser-side client token that Datadog designs to be embedded in front-end code."
+  },
+  {
+   "id": "63feb57a84fab646",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an enum of login option identifiers (legacy_password, legacy_sso, optiid) inside bundled code, with no credential value present."
+  },
+  {
+   "id": "5da7afd76d1395c4",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIzaSy key sits in client-side config next to \"googleApiVersion\":\"3.45\", which points to a Google Maps JS API browser key, a type Google intends to be embedded in front-end code and restricted by referrer."
+  },
+  {
+   "id": "751810854f7f2590",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The \"pub\"-prefixed value is a Datadog RUM client token, paired with ddApplicationId, which Datadog designs to be embedded in browser code."
+  },
+  {
+   "id": "2781dbb08f871023",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The 32-character hex value is a Bugsnag project API key, not a Firebase key. It sits in the Bugsnag error-reporting payload (notify.bugsnag.com, \"Bugsnag JavaScript\" notifier), and Bugsnag designs these keys to be embedded in client code."
+  },
+  {
+   "id": "2bb17b0536746ba4",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn error-handling message in a catch block that logs the exception object, and no credential value is present."
+  },
+  {
+   "id": "aca77d903f4dd76c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is Adobe Launch tag manager rule configuration (a module path with an event method and eventKey \"Opened Messenger\") and contains no credential."
+  },
+  {
+   "id": "344e03311a7134af",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN is designed to be exposed in browser code, and it appears here in a PUBLIC_ENV client-side config object."
+  },
+  {
+   "id": "0a5fa6241008cce9",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified application code for a cache middleware config (ttlMs, cacheKey function) and contains no credential or secret value."
+  },
+  {
+   "id": "074c75af42fe7230",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch (Tag Manager) data element config that reads a JavaScript variable path (digitalData.page.pageInfo.author), so it holds no credential."
+  },
+  {
+   "id": "931283c51d571909",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (`...apps.googleusercontent.com`) is designed to be public in browser code for sign-in flows, and no client secret appears in the context."
+  },
+  {
+   "id": "ea44f1d436285244",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Polish UI translation string (\"Notuj sw\u00f3j token\" means \"List your token\") from a footer_resources_list_your_token i18n key, not a credential."
+  },
+  {
+   "id": "e47464e37b44d0b4",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is part of a UI label string (\"Please re-enter your Optimizely password:\") in minified React code, not an actual hardcoded password value."
+  },
+  {
+   "id": "aadb64407e6bd973",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a minified monitoring/RUM plugin config with only boolean flags and sample rates (sampleRate, trackInteractions, etc.), and it contains no credential or token."
+  },
+  {
+   "id": "ecd938d17f5de500",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is an Algolia DocSearch config (container '#docsearch', appId, indexName 'hackerone_api') where the 32-char apiKey is the search-only key meant to be embedded in client-side docs pages."
+  },
+  {
+   "id": "c755c923291446eb",
+   "gold": "false_positive",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: It is a feature-flag service (ffsApiKey) client key for Atlassian's flags API, not a Firebase key. It sits in a local/test config pointing at api.dev.atlassian.com and is meant to ship in client-side code, so it is not a secret."
+  },
+  {
+   "id": "0dab5770dee0e161",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is analytics and tracking configuration for sporza.be (Snowplow app ID, cookie domain, a Gemius page tracking ID, feature flags), which is public identifiers rather than a credential."
+  },
+  {
+   "id": "b88f2e549d9e2eb8",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JS concatenating a function parameter into a URL query string (`\"...?api_key=\"+e`), so no key value is hardcoded."
+  },
+  {
+   "id": "a1b99090ca962cbb",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is the standard Microsoft login page `$Config` object, and the `client_id` in the OAuth sign-up URL is a public application identifier, not a secret credential."
+  },
+  {
+   "id": "3fad1a092a8c263b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an ordinary error log message (\"no key found\") in route-parsing code, with no credential value present."
+  },
+  {
+   "id": "5860e19ef7dff4db",
+   "gold": "test_or_placeholder",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value is a literal \"[REDACTED]\" string used by code that masks edgeCredentials.clientSecret before logging or display, so it is a scrubber and not a real credential."
+  },
+  {
+   "id": "1b60ed61955408b8",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is Italian UI text (\"Metti in vendita il tuo token\" means \"List your token\") in a footer localization string, not a credential."
+  },
+  {
+   "id": "9c6e9ea1121021c6",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: An AIza-style Google API key exported as a constant in a browser bundle, next to UI code, most likely a Maps/Places or Firebase web key that Google designs to be public and restricted by referrer, though the usage isn't shown."
+  },
+  {
+   "id": "2b212fcfd23117ee",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value is an error code enum constant (e.MISSING_OR_INVALID_TOKEN=\"missing_or_invalid_token\") from Privy's SDK, not a credential."
+  },
+  {
+   "id": "4f808a1520f6d0bb",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch (Tags) data element config that points to a JavaScript variable path (digitalData...authenticationStatus), so it holds no credential."
+  },
+  {
+   "id": "9471bd7a2538aca6",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The matched config holds client-side analytics identifiers (Snowplow app ID, Gemius page tracking ID, SmartOcto tentacles token) for a staging site, all of which are shipped in browser code to send tracking events and don't grant account or server access."
+  },
+  {
+   "id": "f2064d8c0ccd6e80",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN passed to the client-side init() call is designed to be public in browser code and only permits submitting error events."
+  },
+  {
+   "id": "2f9babf27bbca0aa",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a Mixpanel project token (key `mixpanelProjectToken`), which is designed to be embedded in client-side code for sending analytics events and does not grant account access."
+  },
+  {
+   "id": "8a6a7425afbe9071",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a LINE OAuth client config holding only a public authorize URL, redirect path, response type, scope and popup sizes, with no secret or key."
+  },
+  {
+   "id": "93d3c1e9a4fa6c3d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified cookie-parsing code (reading a \"tupassword=\" cookie via substring/indexOf), not a hardcoded password value."
+  },
+  {
+   "id": "aaef2c4145c2333e",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Datadog RUM clientToken (prefixed \"pub\") with its applicationId, which Datadog designs to be embedded in browser code for real user monitoring."
+  },
+  {
+   "id": "82eb47864d5f2e9d",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIzaSy key sits in a SHEIN_PUSH_CONFIG object next to authDomain and databaseURL, which is the standard Firebase web config meant to be shipped in client code."
+  },
+  {
+   "id": "75b47b667bc5bf20",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Amplitude SDK error-logging statement in minified code that interpolates a cookie key name and an error message, with no credential in it."
+  },
+  {
+   "id": "503b3aad6bb70390",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN passed to the browser SDK init config is designed to be public in client code and only permits submitting error events."
+  },
+  {
+   "id": "0a5290f4f82c2c4e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: It is a minified Dexie.js warning about patching table indexes, so the \"Console Log Creds\" pattern matched on a log statement and there is no credential in it."
+  },
+  {
+   "id": "44eebc4629948a16",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a debug log of variables (oauthToken, oauthVerifier) taken from URL params in minified code, with no hardcoded credential value."
+  },
+  {
+   "id": "cdb2488342b82ab6",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn that logs a list of skipped unsafe object keys in sanitization code, with no credential or secret value involved."
+  },
+  {
+   "id": "93527358b45b0c32",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: \"_mkto_trk\" is just the name of Marketo's tracking cookie, assigned to a constant called COOKIE_MARKETO_TOKEN, so it is an identifier and not a credential."
+  },
+  {
+   "id": "abcc700ccf442b5f",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The JWT is the Salesloft Scout tracking snippet's init token (payload only contains a team ID, {\"t\":102907}), which is designed to be embedded in client-side JavaScript."
+  },
+  {
+   "id": "44a45fbd420861d3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn that logs an Okta initialization error message, with no credential, token, or secret value present, so the \"Console Log Creds\" pattern matched by accident."
+  },
+  {
+   "id": "1dcf1eff1b406345",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a library's console.warn about failing to parse a stored cookie from localStorage, and the \"key\" is just a storage key name (PERSISTENCY_KEY), not a credential."
+  },
+  {
+   "id": "cdbd3bd425d14b2a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified Jison parser code (an error message string followed by parser state logic), not a credential."
+  },
+  {
+   "id": "41d100c75472d869",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (ending in .apps.googleusercontent.com) is meant to be embedded in browser code and has no secret part; the matched value is only the ID, with no client secret shown."
+  },
+  {
+   "id": "37aa9be8f3754f9c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified consent-banner (cookie modal) UI configuration code with button show flags and click handlers, and contains no credential."
+  },
+  {
+   "id": "724f24938512eeb8",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value sits in the Nuxt `config.public` block, which is serialized to the browser by design, and \"clientToken\" is a client-side identifier rather than a server secret, so on its own it is not a vulnerability."
+  },
+  {
+   "id": "1aad9c4b575cfcc9",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Adobe Launch/Tealium-style tag manager config (customCode.js action settings) containing tracking JavaScript source, not a credential."
+  },
+  {
+   "id": "5a4d1db488551c0d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch/Alloy analytics tag configuration with data-layer placeholders like %sc_pageName%, not a credential."
+  },
+  {
+   "id": "c382feac2bd8c87a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a tag-manager (Adobe Launch) action config holding data-layer JavaScript code, not a credential."
+  },
+  {
+   "id": "a6715c852e66c730",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified front-end plugin configuration (timeouts and page component names like \"FlightSearchForm\") with no credential or secret value."
+  },
+  {
+   "id": "74c997b1b805cdbc",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a form field name mapping (currentPassword: \"currentPassword\") in a change-password form, an identifier rather than an actual password value."
+  },
+  {
+   "id": "9cc1e4bd7f3534f8",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Sentry DSN passed to the client-side Sentry init call, and Sentry designs DSNs to be public in browser code."
+  },
+  {
+   "id": "1148452102f62286",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The JWT is the Salesloft Scout init token (payload only {\"t\":102907}, a tenant ID) passed to slscout(\"init\") in a client-side script snippet, so it is meant to be embedded in browser code."
+  },
+  {
+   "id": "dc7d88504fad6e57",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a `ffsApiKey` paired with `https://api.atlassian.com/flags`, a client-side feature-flag SDK key that ships in Atlassian's browser bundle, not a Firebase key or a server-side secret."
+  },
+  {
+   "id": "cbfff1743ce1e166",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an i18n logger that warns about a missing translation key and namespace, so no credential is logged or present."
+  },
+  {
+   "id": "a88c1562dff36b6a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is an Amplitude browser SDK init config (32-hex apiKey with serverZone), and Amplitude's project API key is meant to be embedded in client-side code for event ingestion."
+  },
+  {
+   "id": "7bc01a3b7734597f",
+   "gold": "false_positive",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The Authorization value is the fixed literal \"custom-authorized\", a dummy marker rather than a real token, and the actual key comes separately from the variable t.api_key."
+  },
+  {
+   "id": "6c38912a94c1bfb4",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch (Tags) custom code action embedding the public 6sense web tag script, with the UUID being a public tracking tag ID rather than a credential."
+  },
+  {
+   "id": "0927bd5775ab7557",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is an Adyen Client-Side Encryption public key (exponent \"10001\" plus RSA modulus) that Adyen designs to be embedded in browser code to encrypt card data, so it is not a secret."
+  },
+  {
+   "id": "dbc033823a8a500c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is OpenReplay's own SDK debug logging, a console.log call in library code that prints a runtime session token variable, not a hardcoded credential and no secret value appears in the code."
+  },
+  {
+   "id": "d0b3bdea4a90b175",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a Fela CSS library warning about an invalid nested style key, so it contains no credential and the \"Console Log Creds\" pattern matched by accident."
+  },
+  {
+   "id": "cc90d2a1fd0519e4",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The 32-hex apiKey paired with a 10-character appId (2E5235WJP6) matches Algolia's format, not Firebase. It is passed to an Algolia client init call (likely a search-only key) and is designed to be exposed in browser code."
+  },
+  {
+   "id": "6eb8af1d5103271a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The 10-character appId \"2E5235WJP6\" paired with a 32-hex apiKey, passed to an init call and to an Algolia-style client (`i()(appId, key)`), matches Algolia's search-only key pattern, which is meant to be exposed in browser code."
+  },
+  {
+   "id": "e5b58d1ec69da1ee",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch (Tags) custom code action holding inline tracking and chat-embed script source with developer comments, not a credential."
+  },
+  {
+   "id": "1be7229306afe4d6",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a debug log of minified variables (oauthToken, oauthVerifier) read from URL params at runtime, so no hardcoded credential value is present."
+  },
+  {
+   "id": "df721b8af55a9eb1",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a CMS model identifier (`_modelApiKey:\"talks_page\"`) in site navigation data, not a Firebase key or any credential."
+  },
+  {
+   "id": "72b3f6a7728a8f59",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: It's just a debug log message string (\"writer not initialised. Received auth.\") in minified worker code, with no credential value present."
+  },
+  {
+   "id": "084e3be982073991",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a minified prop-type validator that logs the expected enum values with console.error, so no credential is involved and the pattern only matched on the logging call."
+  },
+  {
+   "id": "6489e07d5a36f065",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a localization string key (\"wizard.gt.tab.title.label\") in a UI config object (tabTitleToken), not a credential."
+  },
+  {
+   "id": "a16616882102e260",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN (public key plus ingest host and project ID) is designed to be embedded in client-side code for error reporting, as shown by the production `sentryID` config value."
+  },
+  {
+   "id": "8797411636ce074a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is the New Relic browser agent `NREUM.loader_config`, and its licenseKey is a browser ingest key that New Relic designs to be embedded in client-side JavaScript."
+  },
+  {
+   "id": "c64756aa9216c725",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is minified Apollo/optimism-style caching code assigning an options object with variable references (max, keyArgs, makeCacheKey), not a credential."
+  },
+  {
+   "id": "b6eccd837e67580b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Snowplow analytics app ID (\"snowplow_appid\") naming a tracking application, not a Firebase config or any credential."
+  },
+  {
+   "id": "33b40fec351bc984",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an experiment/feature-flag config object (name, locksmithName, owningTeamName) for a password reset flow, and it contains no credential or secret value."
+  },
+  {
+   "id": "cc02a7b07486dd4c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Hindi UI string (\"\u0905\u092a\u0928\u093e \u091f\u094b\u0915\u0928 \u0932\u093f\u0938\u094d\u091f \u0915\u0930\u0947\u0902\", meaning \"List your token\") in a footer translation key (footer_resources_list_your_token), not a credential."
+  },
+  {
+   "id": "7a7bbcac167a2885",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Bugsnag notifier API key sent from the browser in the error-reporting payload to the Bugsnag endpoint, and Bugsnag's client-side keys are designed to be public (they only allow submitting error reports)."
+  },
+  {
+   "id": "709624924f59f4e1",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.error message string about a measurement token cookie error, with no credential value present, only the word \"token\" in log text."
+  },
+  {
+   "id": "cc7625e1bb5d98f3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is debug code that loops over localStorage keys and logs them, with no hardcoded credential or secret value in the match."
+  },
+  {
+   "id": "3b99f57c439e6cdf",
+   "gold": "public_by_design",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value is a Pushly push-notification SDK domain_key in a public CDN script URL, an identifier meant to be public rather than a DigitalOcean Spaces credential, so the pattern matched by accident."
+  },
+  {
+   "id": "350bae13f8fe4b2e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn in minified storage-wrapper code that logs a blocked removeItem error for a localStorage key, and it contains no credential."
+  },
+  {
+   "id": "a62c90febd341830",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a route constant (EDIT_PASSWORD mapped to the URL path \"/editpassword\") in a list of account page routes, not a credential."
+  },
+  {
+   "id": "a4969d216a46ed5b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a re-reselect library warning message about an invalid cache key, not a credential, and the \"key\" in it refers to a cache key rather than a secret."
+  },
+  {
+   "id": "6841e9009a426221",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN passed to the client-side initHostSentry call is designed to be public in browser code and only permits submitting error events."
+  },
+  {
+   "id": "55594e044e4e8529",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.warn diagnostic about patching an infinite cache key (likely SWR-style code), with \"key\" meaning a data key and no credential involved."
+  },
+  {
+   "id": "06b2edb56852376f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is minified config-mapping code with boolean feature flags (e.g. `!!e.telegram_auth`) and variable references, and it contains no credential value."
+  },
+  {
+   "id": "218eb9b7d996dc0a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match sits inside a long base64-encoded image blob (JPEG data), and \"AIDA...\" is an IAM user ID prefix pattern with repeated A's, not a usable access key."
+  },
+  {
+   "id": "54399e7c5f8967c6",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The 32-character hex value is an Amplitude browser SDK apiKey (shown by the \"feldm-amplitude-browser-sdk\" module path and the userId/serverZone settings), not a Firebase key. Amplitude project API keys are designed to be embedded in client-side code for event ingestion."
+  },
+  {
+   "id": "4b95f4f2aa53bba9",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (\u2026apps.googleusercontent.com) is an identifier meant to be embedded in browser code for Sign-In, and it contains no client secret."
+  },
+  {
+   "id": "c5a095aa016e5e2f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a debug console.log of marketing source parameter keys (Object.keys of a data object), not a credential or secret value."
+  },
+  {
+   "id": "33a63ce148f49d13",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN (public key plus org and project ID on ingest.us.sentry.io) is designed to be embedded in client-side code, and the surrounding config looks like a normal SDK setup with a 0.1 sample rate."
+  },
+  {
+   "id": "eaa4ee6caa72d2a9",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a permission or feature constant (MANAGE_BEARER_TOKEN:\"manage-bearer-token\") in a list of permission names, not an actual token value."
+  },
+  {
+   "id": "df5a792227b60f87",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an Arabic UI string (\"list your token\") in a footer localization key (footer_resources_list_your_token), not a credential."
+  },
+  {
+   "id": "9673742347c62fbf",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (ending in .apps.googleusercontent.com) is designed to be embedded in browser code for Google Sign-In, and it has no secret component, so it's not a vulnerability by itself."
+  },
+  {
+   "id": "fa427e032b9670dc",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (`...apps.googleusercontent.com`) is an identifier meant to be embedded in browser code for Sign-In, and it is not a secret without the accompanying client secret."
+  },
+  {
+   "id": "dea2df581e688dba",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JavaScript that spreads config objects (`{...this._config,...this._resolvePinnedLauncherKeys(...)}`) and contains no credential value."
+  },
+  {
+   "id": "22f3c518dc0d0b33",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Sentry DSN in client-side bundle code, which Sentry designs to be public for browser error reporting and which is not a vulnerability by itself."
+  },
+  {
+   "id": "09ea43f4ac617617",
+   "gold": "false_positive",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a Pushly SDK domainKey passed to the client-side pushly('load') call to identify the site for web push, so it is public in browser code and not a DigitalOcean Spaces credential (the pattern matched by accident)."
+  },
+  {
+   "id": "60b7d675e25953cf",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an OneTrust consent-management constant (PREV_USER_HAD_TOKEN mapped to the cookie/storage key \"prevHadToken\"), a storage key name rather than a credential."
+  },
+  {
+   "id": "73bf17e5d2514065",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (\u2026apps.googleusercontent.com) used with the Google Sign-In client library is meant to be embedded in browser code, and no client secret is present."
+  },
+  {
+   "id": "b035442655766fb6",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified code that destructures config parameters (key, methods, retryCount, timeout) into an object, with variable names only and no credential value."
+  },
+  {
+   "id": "38f15e81a9ec8e6f",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN (public key plus ingest.sentry.io project URL) is designed to be embedded in client-side code for error reporting, so it is not a vulnerability by itself."
+  },
+  {
+   "id": "1ade042710b791ac",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value is a cookie-name-to-category mapping (e.g. AMP_TOKEN, ANID, APISID mapped to codes like \"0_183217\"), part of a consent/cookie classification list rather than a credential."
+  },
+  {
+   "id": "a3de947b1c10fc71",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a debug log message in AppsFlyer SDK code about Google Click ID parameter keys, and it logs a parameter name rather than any credential."
+  },
+  {
+   "id": "e667bb5d3b3e9e15",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (ending in .apps.googleusercontent.com) is a public identifier meant to be embedded in client-side sign-in config, and no client secret appears alongside it."
+  },
+  {
+   "id": "92b914a9ba8aa1cc",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is minified New Relic agent code where `password: !0` (password: true) sets a mask-input option for session replay, not a credential."
+  },
+  {
+   "id": "a27d57e149ddd72d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.error call logging a token parse exception, with no credential value, only an error message string and the caught exception variable."
+  },
+  {
+   "id": "b9c71d1c2acd7da3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a constant-map entry (HEALTH_SIGNATURE_AUTHORIZATION:\"healthAuth\") from OneTrust consent code, where \"healthAuth\" is a field name rather than a credential."
+  },
+  {
+   "id": "a8b5342581a1eb6e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified validation code calling console.error with an \"Expected values\" message listing object keys, with no credential or secret value present."
+  },
+  {
+   "id": "9c0b00c569b504ba",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is Adobe Launch (_satellite) data element code that reads cookies and localStorage to decide customer status, with no credential or secret value in the match."
+  },
+  {
+   "id": "db4810bb810fcce3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is minified JavaScript model-mapping config (ModelClass, key, requiredAttributes) with no credential, only an identifier like creator_urn."
+  },
+  {
+   "id": "3766ab807dc99398",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN in a client-side plugin config (dsn option with sampleRate and environment settings) is designed to be public in browser code and only permits submitting error events."
+  },
+  {
+   "id": "b544a0b6e54b16d3",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a feature-flag or experiment config (name, locksmithName, owningTeamName) with no credential; \"Leaked Credentials\" is only part of the experiment's display name."
+  },
+  {
+   "id": "d7d6175301d933ef",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is Adobe Launch (Tags) custom-code condition logic that inspects a GTM data layer event, not a credential."
+  },
+  {
+   "id": "9ace138704453431",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified code that builds a URL query string from a variable (`\"?Authorization=\".concat(t)`), with no hardcoded credential value present."
+  },
+  {
+   "id": "b3396d9deb537063",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The sdkKey is a UUID in a client-side device-fingerprinting SDK config (sigmaDeviceOptions with configBaseUrl and a customer session ID), an identifier the browser SDK needs to load, not a server-side secret."
+  },
+  {
+   "id": "5bec71962141eead",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch/Tags data element config that reads a query string parameter named \"subscriberkey\"; the value is a parameter name, not a credential."
+  },
+  {
+   "id": "03e8a28937422781",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN passed to the browser SDK loader (browser.sentry-cdn.com) is designed to be public in client-side code and only permits sending events."
+  },
+  {
+   "id": "ab7b9f8237e24464",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified React code assigning a runtime variable `o` (a destructured accessToken prop) to a config object, so there is no hardcoded credential value."
+  },
+  {
+   "id": "fc0f5168a28d8ada",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN in client-side config is designed to be public in browser code and is not a vulnerability by itself."
+  },
+  {
+   "id": "e53f92e5d2d3c6be",
+   "gold": "false_positive",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a Facebook app ID (in facebookAppSettings with version \"v2.8\"), not a Firebase config, and app IDs are public identifiers meant to be embedded in client-side code for the Facebook SDK."
+  },
+  {
+   "id": "5a873ae33f23bfe5",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a debug console.log of handler registration state (key, registerTime, unRegisterHandler) in minified code, and it contains no credential."
+  },
+  {
+   "id": "60c299a4cd81978d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.log status message saying no project key was found; it contains no credential value."
+  },
+  {
+   "id": "6829eafbd6caa618",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: \"legacy_password\" is an enum-style constant naming a login option type (alongside LEGACY_SSO and OPTI_ID), not an actual password value."
+  },
+  {
+   "id": "b712df7b220a1274",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a minified TypeScript-style enum (PASS, REJECT, PENDING status constants), not a password."
+  },
+  {
+   "id": "56d57a43bf7563ed",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified Tealium (utag) code that merely contains the URL parameter name \"gcpOfferToken=\", not a credential value."
+  },
+  {
+   "id": "d2279d43488f1856",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The value \"hotwire.wizard.hotel.submit\" is a localization token key (locToken) for a submit button label in the Hotwire UI code, not a credential."
+  },
+  {
+   "id": "7867f6207480576d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is Adobe Launch (tag manager) configuration for a data-layer action, with JavaScript code reading eventInfo fields and an action ID, and it contains no credential."
+  },
+  {
+   "id": "36b56ce7360887bc",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The airbrake config has id and key both set to null, so no credential is present, and the surrounding code is Adobe Launch extension settings with an unrelated event-name UUID."
+  },
+  {
+   "id": "b1c8835bc30cddd0",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch/Alloy analytics tag configuration with data-layer variable templates (e.g. %sc_pageName%) and link tracking names, containing no credentials."
+  },
+  {
+   "id": "bea30f1313a2d037",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: It is a `smartocto_tentacles_apiToken` in a client-side config for the sporza.be frontend, and the Smartocto analytics script needs this token in the browser, so it is meant to be public."
+  },
+  {
+   "id": "c8736150fdd373fe",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (the GOOGLE_CLIENT_ID config value) is meant to be embedded in browser code for Sign-In flows and is not a secret without the accompanying client secret."
+  },
+  {
+   "id": "292089887392a458",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is an analytics write key (likely Segment-style) assigned to window.analyticsWriteKey for client-side tracking, which is designed to be public in browser code, and it is not a DigitalOcean Spaces credential."
+  },
+  {
+   "id": "eb15d034a9bcbb10",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.error call logging a caught token-parse exception, with no credential value; \"token\" appears only in the log message text."
+  },
+  {
+   "id": "9ff9ab35960048aa",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Stripe publishable key (pk_live_) is designed to be exposed in client-side code, and here it sits in a config object under \"stripePKey\" alongside a Sentry DSN and VAPID public key."
+  },
+  {
+   "id": "60b1683e6c743d6a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Media Chrome library console.warn message about the `hotkeys` and `nohotkeys` attributes, which contains no credential."
+  },
+  {
+   "id": "48c04f23b1689584",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: \"_modelApiKey\" is a CMS content model identifier (a page type name like \"hackademy_home\") in navigation data, not a credential."
+  },
+  {
+   "id": "3bf8d5816c31418e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.error call logging a \"Failed to open gallery item\" message with an exception object, with no credential or secret value present."
+  },
+  {
+   "id": "a81ad4e9c6131d66",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified Jison parser code (an error message string \"token: \" followed by parser logic), not a credential."
+  },
+  {
+   "id": "670d7b20cd08fe4f",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN passed to the client-side SDK init is designed to be public in browser code and only permits submitting events."
+  },
+  {
+   "id": "dd5c294c953ef387",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match sits inside a long base64-encoded image blob (the context looks like JPEG data), and \"AIDA\" is the AWS IAM user ID prefix rather than an access key ID prefix (AKIA/ASIA), so it is accidental base64 noise."
+  },
+  {
+   "id": "6580155d52eb789a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is an analytics write key assigned to window.analyticsWriteKey in client code, which is the way Segment-style browser SDKs are meant to be used, and it is not a DigitalOcean Spaces credential, so the pattern matched by accident."
+  },
+  {
+   "id": "e7b02e46a1b71b3c",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match sits inside a base64-encoded image blob (JPEG-like data with long runs of \"AAAA\"), and \"AIDA\" is an IAM user ID prefix rather than an access key ID (AKIA/ASIA), so this is not a credential."
+  },
+  {
+   "id": "08c68e6873e69d86",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Sentry DSN (public key at errors.stripe.com/1786) passed to a client-side error-reporting config, and Sentry DSNs are designed to be exposed in browser code."
+  },
+  {
+   "id": "9a70b1d389eb019a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a CSS attribute selector map (password:\"[type=password]\") from minified DOM/selector code, not a hardcoded credential."
+  },
+  {
+   "id": "793a2f7700f7304d",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The key is a Google Maps Places API key (named GOOGLE_MAPS_PLACES_API_KEY) in a client-side config object, which is designed to be exposed in the browser and restricted by HTTP referrer."
+  },
+  {
+   "id": "54df0fd9c4753e04",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match sits inside a base64-encoded image blob (JPEG data), and \"AIDAAAAAAAAAAAAAAAAA\" is just repeated A padding, not a real AWS key (AIDA is also an IAM user ID prefix, not an access key)."
+  },
+  {
+   "id": "da8021d6324a4d2a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN used in browser-side Sentry SDK config (loaded from browser.sentry-cdn.com) is designed to be public and only permits sending events."
+  },
+  {
+   "id": "bd2df8621e3db7d7",
+   "gold": "test_or_placeholder",
+   "pred": "test_or_placeholder",
+   "reply": "label: test_or_placeholder\nreason: The value is a Stripe test-mode publishable key (pk_test_ prefix) in a stripePublishableKey config field, so it is a public key for test mode only and grants no access to live data."
+  },
+  {
+   "id": "946f311a2573a1f4",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a console.warn developer message about invalid base64 font mime types, not a credential and containing no secret value."
+  },
+  {
+   "id": "03ce323825dac93d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a tracking/analytics tag configuration (cookie name, TTL, tracker hostnames, environment flag) with no credential, and siteId is undefined."
+  },
+  {
+   "id": "4ffe98e631758b85",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a minified enum or action-type constant (e.FETCH_ACCESS_TOKEN=\"FETCH_ACCESS_TOKEN\") whose value just repeats its own name, so it holds no credential."
+  },
+  {
+   "id": "4c59dad8c32ebda6",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The key is assigned to a `googleMapsApiKey` config field in client-side production code, which is a browser Maps key that Google designs to be exposed (restricted by referrer)."
+  },
+  {
+   "id": "cbf6e164d98353f6",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an object key-to-name mapping of form field identifiers (currentPassword, newPassword, newPasswordConfirmation), not an actual password value."
+  },
+  {
+   "id": "854988f6f361892f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: \"_modelApiKey\" is a CMS model identifier (\"events_page\") in navigation config data, not a credential."
+  },
+  {
+   "id": "4d4d31ebb00ba9c6",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a debug console.log that prints the names of Intercom-related localStorage keys, not a credential, and no secret value is present in the match."
+  },
+  {
+   "id": "3ce4cc24db013e87",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (`*.apps.googleusercontent.com`) is intended to be exposed in browser code for sign-in and is not a secret without its client secret."
+  },
+  {
+   "id": "00851c74edea13a4",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is TanStack Virtual's minified virtualizer options (overscan, paddingStart, scrollPaddingEnd, rangeExtractor) and contains no credential."
+  },
+  {
+   "id": "79fde45e77efa1d5",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.error message saying the CSRF token is unavailable, with no credential value in it, so the \"Console Log Creds\" pattern fired on the word \"token\" in ordinary error-handling code."
+  },
+  {
+   "id": "c703a550befb47b9",
+   "gold": "false_positive",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The JWT decodes to a minimal payload ({\"t\":10839}, likely a tenant or site ID) and sits in a client-side config array next to polling intervals, so it looks like a widget or tracking token meant to ship in the browser rather than a privileged credential."
+  },
+  {
+   "id": "d648a5e21f1eed81",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is Vimeo's anonymous `vimeo_api_client_token`, which the player config hands to every visitor (note `logged_in\":0`), and its decoded scopes are only \"public stats\", so it is not a private credential."
+  },
+  {
+   "id": "7274b8900b1a306d",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is New Relic session replay config (mask_input_options with minified booleans like !1/!0) that sets which input types get masked, and it contains no credential."
+  },
+  {
+   "id": "96e0353bac0f69ad",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a GTM custom HTML tag setting UI feature flags and article ID lists (tabbedComponentConfig), with no credential or secret present."
+  },
+  {
+   "id": "ee784d6c3c7e7a87",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIza key is used as a Google Maps API key (the Cypress env var is named GOOGLE_MAPS_API_KEY) and is passed to a maps loader in browser code. Google Maps browser keys are meant to be public and are restricted by referrer."
+  },
+  {
+   "id": "3406ae3561daed88",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JavaScript code (getter method names like getCrossBrandSharedCookieDomain), not a DigitalOcean Spaces key or any credential."
+  },
+  {
+   "id": "bdd8f6eff6ced509",
+   "gold": "test_or_placeholder",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: \"new_password1\" is a Django-style form field name (paired with \"new_password2\") in a password-change UI config alongside UI strings, not an actual credential."
+  },
+  {
+   "id": "e290ef13127057c7",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The key sits in a front-end config next to a LaunchDarkly client key and an Iterable web SDK key, which suggests an Iterable client-side key (JavaScript or push type) meant for browser use, with limited permissions for tracking and device registration. I can't confirm it isn't a server-side key from the context alone."
+  },
+  {
+   "id": "622df95fbfd0eae3",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (\u2026apps.googleusercontent.com) in a front-end social login config is meant to be public and has no client secret alongside it."
+  },
+  {
+   "id": "a6a97b457fb4c7e5",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a `smartocto_tentacles_apiToken` in a client-side config for VRT NWS, and Smartocto's Tentacles analytics tracker runs in the browser, so this token identifies the site rather than granting privileged access."
+  },
+  {
+   "id": "2aa0d0231feae5b6",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a SWR library warning message about missing server-side prefetched data, not a credential, and \"key\" refers to a cache key."
+  },
+  {
+   "id": "cf21e9926b5dc8d2",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a minified app plugin config (browserTimeout, GraphQL possibleTypes lists of Trips UI component names) with no credential or secret value."
+  },
+  {
+   "id": "3aa7329d9b9dac66",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an IndexedDB object store configuration (keyPath:\"id\" for \"off-line-record\"), which is application code and contains no credential."
+  },
+  {
+   "id": "5b4ee154d9105aaa",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a DatoCMS-style `_modelApiKey:\"talks_page\"` field, a content model identifier for a navigation item, not a credential."
+  },
+  {
+   "id": "50d142bd292a5829",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an ordinary error-logging call in a try/catch that prints a goal ID, test key, and the exception; it contains no credential, so the \"Console Log Creds\" pattern matched only on the word \"key\"."
+  },
+  {
+   "id": "a1b41506c743a010",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: \"healthAuth\" is a short property-name constant in an OneTrust consent config object (HEALTH_SIGNATURE_AUTHORIZATION), not a credential or auth header value."
+  },
+  {
+   "id": "6103ed2dd4e0141c",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Datadog RUM clientToken (the \"pub\" prefix, passed to DD_RUM.init with an applicationId), which Datadog designs to be embedded in browser code."
+  },
+  {
+   "id": "75b010b87f4c304a",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Snowplow analytics app ID (\"snowplow_appid:\\\"open-media\\\"\") in a tracking config, not a Firebase key or any credential."
+  },
+  {
+   "id": "a051c57ad1f561db",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JavaScript code (an error message string and the `markIsPageUsableSent` method key), not a DigitalOcean Spaces credential."
+  },
+  {
+   "id": "cf9c2b75a1411452",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is an Amplitude project API key assigned to a window variable in client-side analytics setup code, and Amplitude browser API keys are designed to be public for event ingestion."
+  },
+  {
+   "id": "6cfd2d1612583f52",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN passed to Sentry.init in browser code is designed to be public, since it only permits sending error events."
+  },
+  {
+   "id": "cd6a3edf14057c29",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JavaScript code (a `cdApi` getter and a `getCustomerSessionID` method definition), not a DigitalOcean Spaces key or any other credential."
+  },
+  {
+   "id": "ad00539e65ca6c1a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is not a Firebase key. It is the `ffsApiKey` for Atlassian's feature flag service (ffsBaseUrl api.atlassian.com/flags), a client-side flag SDK key per environment that ships in browser code and only reads flags, so it isn't a secret."
+  },
+  {
+   "id": "0e24bb7a413fe106",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Amplitude SDK error log that interpolates variable names (`${e}`, `${t}`) when cookie decoding fails, so no actual credential value is present."
+  },
+  {
+   "id": "016a5f2ff55db251",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JavaScript (\"vendors()})}},{key:\"cloneSpecialFeatures\"), where \"dors\" comes from the word \"vendors\" and no credential is present."
+  },
+  {
+   "id": "15d307d958371d68",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The \"token\" is a short numeric ID string (\"0_210027\") in what looks like a map of cookie/variable names to internal codes, not a credential."
+  },
+  {
+   "id": "0ccaa07408049ead",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified React code (a useEffect hook and a catch block logging \"Failed to fetch CSRF token:\"), not a credential value, and the CSRF token is fetched at runtime."
+  },
+  {
+   "id": "945fcd9954b0976f",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Google OAuth client ID (\u2026apps.googleusercontent.com) is meant to be embedded in browser code for sign-in, and here it sits in a per-brand config map (vrbo, stayz) with no client secret present."
+  },
+  {
+   "id": "c4456391811b4194",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a tag-manager (Adobe Launch-style) pageview action config containing an account ID and data-element placeholders like \"%page.pageURL%\", with no credential present."
+  },
+  {
+   "id": "483a78021dd37c2f",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The key sits in the AMP runtime's client-ID API config next to the \"googleanalytics\" entry (AMP_ECID_GOOGLE), a Google API key that ships publicly in AMP's JavaScript and is meant to be exposed in the browser."
+  },
+  {
+   "id": "8fab0be9529f554f",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is a Nuxt server-rendered config object holding public URLs (baseURL, publicPath, staticPath, OIDC endpoint) and no credential or secret value."
+  },
+  {
+   "id": "e9dd9185cdf2a6eb",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a DocSearch (Algolia) config with a 32-char hex search-only apiKey alongside appId and indexName, which is designed to be exposed in browser code, not a Firebase key despite the pattern name."
+  },
+  {
+   "id": "576c9fd152ae5193",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a SWR library warning message about server-side rendering data fetching, with no credential or secret value present."
+  },
+  {
+   "id": "46b9605d595200ee",
+   "gold": "false_positive",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a PEM-encoded X.509 certificate (BEGIN CERTIFICATE), which holds only the public key and is used for JWE encryption on the client, so it is not a private credential."
+  },
+  {
+   "id": "83fec9c417641eca",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is minified validation code that logs expected enum values with console.error, and it contains no credential or secret value."
+  },
+  {
+   "id": "72f432c47b750015",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a tag-manager (Adobe Launch style) pixel-loader config with an Adswizz attribution tracking pixel ID, host, and query keys, which is public analytics configuration and not a credential."
+  },
+  {
+   "id": "f77ca453d0581985",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified JavaScript parsing a \"tupassword=\" string prefix from a cookie or value, so the \"password\" text is just code and no credential is present."
+  },
+  {
+   "id": "bd4fd8315a276bf1",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The value is a client-side analytics write key (likely Segment-style) assigned to window.analyticsWriteKey in browser code, which is designed to be public, and it isn't a DigitalOcean Spaces credential despite the pattern name."
+  },
+  {
+   "id": "352da5f2d84601de",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIzaSy key is a Google Maps API key used for the browser-side Geocode endpoint, which Google designs to be exposed in client code and restrict by referrer, so it is not a vulnerability on its own."
+  },
+  {
+   "id": "0aa4c623698a855f",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN passed to Sentry.init in client-side code is designed to be public, since it only permits sending events to the project."
+  },
+  {
+   "id": "a08c103df52fa67b",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a console.warn in a storage proxy that logs a blocked getItem error with the key name, and no credential or secret value is present."
+  },
+  {
+   "id": "69e1b4361512625a",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Sentry DSN (public key at errors.stripe.com/1523) in client-side error-reporting config, which Sentry designs to be exposed in browser code."
+  },
+  {
+   "id": "98e5121bd595a1da",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: A Sentry DSN in client-side bundle metadata (_sentryModuleMetadata) is designed to be public and only permits sending error events, so it is not a vulnerability by itself."
+  },
+  {
+   "id": "c902c367e2b61c1e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is Bootstrap's library error message about duplicate instances per element, which logs no credentials and only matched the console-log pattern by accident."
+  },
+  {
+   "id": "6e7de226b69a3d39",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch/Alloy identityMap data element config that references a cookie-based hashed email placeholder (`%Cookie : Hashed Email%`), not a credential."
+  },
+  {
+   "id": "a1da4c97d8a6448e",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is minified React component code (`{key:\"componentWillUnmount\"`, `removeEventListener(\"keydown\"...)`), not a DigitalOcean Spaces credential."
+  },
+  {
+   "id": "0e53b68f255698e5",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an API error code constant (INVALID_CSRF_TOKEN:\"invalid_csrf_token\") inside a config object, not an actual token value."
+  },
+  {
+   "id": "9e4527f1a5c39587",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is an \"accountId\" value inside a tag-manager direct-call event config (trackAction PageView), which is an analytics identifier and not a credential."
+  },
+  {
+   "id": "ed42e82e874c34d3",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: This is a Google Maps Platform key (AIzaSy\u2026 format) used in client-side config for the Geocoding endpoint, and Google treats Maps keys in browser code as public, so abuse depends on whether the key has restrictions."
+  },
+  {
+   "id": "af59c8ee81e43c01",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The AIza-prefixed Google API key sits in bundled browser code next to a client-side \"CacheCidApi\" identifier, which is the usual pattern for a browser-restricted Google/Firebase web key rather than a server-side secret."
+  },
+  {
+   "id": "c04070220d19e658",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is a debug log of a developer warning message about a custom parameter key, not a credential. The \"Key\" in the text is a parameter name, and the match is minified AppsFlyer SDK code."
+  },
+  {
+   "id": "767b136dde38a166",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is Adobe Launch/Alloy analytics configuration with data-layer placeholders like %sc_pageName%, so it holds tracking variable mappings and no credentials."
+  },
+  {
+   "id": "9b6c53836464d1e6",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: The match is just a console.error message string (\"Missing addsearch api key!\") reporting an absent key, not an actual credential value."
+  },
+  {
+   "id": "1c58163958453bc7",
+   "gold": "public_by_design",
+   "pred": "public_by_design",
+   "reply": "label: public_by_design\nreason: The apikey sits in an Adobe Launch (assets.adobedtm.com) Demandbase extension's client-side settings, which the tag manager ships to every visitor's browser, so it is a public identifier rather than a server-side secret."
+  },
+  {
+   "id": "a0ad6d7df35dc289",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an ordinary console.error call in an error handler that logs a goal ID, test key and exception, and no credential value appears in it."
+  },
+  {
+   "id": "bf3af8f22d610590",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an Adobe Launch/Alloy analytics configuration (eVar and prop tracking values) with no credential, only analytics variables and data-element placeholders."
+  },
+  {
+   "id": "b762dbe6940b2a61",
+   "gold": "false_positive",
+   "pred": "false_positive",
+   "reply": "label: false_positive\nreason: This is an AppNexus (adnxs.com) tracking pixel configuration from a tag manager's pixel-loader module, containing only a public pixel ID and URL parameters, not a credential."
+  }
+ ]
+}
