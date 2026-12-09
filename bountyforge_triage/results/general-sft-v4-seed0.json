@@ -1,0 +1,15 @@
+{
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "adapter": "/mnt/halo/checkpoints/sft-v4/checkpoint-827",
+ "seed": 0,
+ "mmlu": {
+  "n": 500,
+  "accuracy": 0.682,
+  "unparsed": 1
+ },
+ "gsm8k": {
+  "n": 200,
+  "accuracy": 0.875
+ },
+ "seconds": 211.7
+}

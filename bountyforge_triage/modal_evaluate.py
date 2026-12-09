@@ -2,6 +2,7 @@
 
     modal run bountyforge_triage/modal_evaluate.py --data <hf user>/bountyforge-secret-triage --name base
     modal run bountyforge_triage/modal_evaluate.py --data <local .jsonl> --name base-withheld
+    modal run bountyforge_triage/modal_evaluate.py --general --name sft-v4 --adapter /mnt/halo/checkpoints/sft-v4/checkpoint-827
     modal run bountyforge_triage/modal_evaluate.py --data <hf user>/bountyforge-secret-triage --name sft-v1 \
         --adapter /mnt/halo/checkpoints/sft-v1
 """
@@ -51,8 +52,36 @@ def run_eval(data: str, name: str, adapter: str, split: str, limit: int, seed: i
     return json.loads(out.read_text())
 
 
+@app.function(
+    image=image,
+    gpu="H100",
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
+    timeout=2 * 3600,
+)
+def run_general(name: str, adapter: str, seed: int) -> dict:
+    import subprocess
+
+    Path("/mnt/halo/tmp").mkdir(parents=True, exist_ok=True)
+    out = Path(f"/mnt/halo/evals/general-{name}-seed{seed}.json")
+    cmd = ["python", "/bountyforge_triage/general_check.py", "--model", MODEL, "--seed", str(seed), "--out", str(out)]
+    if adapter:
+        cmd += ["--adapter", adapter]
+    subprocess.run(cmd, check=True)
+    volume.commit()
+    return json.loads(out.read_text())
+
 @app.local_entrypoint()
-def main(data: str, name: str, adapter: str = "", split: str = "test", limit: int = 0, seed: int = 0) -> None:
+def main(name: str, data: str = "", adapter: str = "", split: str = "test", limit: int = 0, seed: int = 0,
+         general: bool = False) -> None:
+    if general:  # MMLU and GSM8K instead of the triage eval
+        result = run_general.remote(name, adapter, seed)
+        local = HERE / "results" / f"general-{name}-seed{seed}.json"
+        local.parent.mkdir(exist_ok=True)
+        local.write_text(json.dumps(result, indent=1))
+        print(json.dumps({k: result[k] for k in ("mmlu", "gsm8k")}))
+        print(f"saved {local}")
+        return
     # A local JSONL (such as the withheld real leaks) is sent with the call rather than uploaded anywhere.
     rows = Path(data).read_text() if Path(data).is_file() else ""
     result = run_eval.remote(data, name, adapter, split, limit, seed, rows)
@@ -61,3 +90,4 @@ def main(data: str, name: str, adapter: str = "", split: str = "test", limit: in
     local.write_text(json.dumps(result, indent=1))
     print(json.dumps({k: result[k] for k in ("model_scores", "rule_baseline_scores")}, indent=1)[:3000])
     print(f"saved {local}")
+
