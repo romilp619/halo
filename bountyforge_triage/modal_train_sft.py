@@ -1,7 +1,9 @@
-"""LoRA SFT of Ministral 3 8B on the BountyForge triage dataset, with Halo, on one Modal H100.
+"""Run the BountyForge triage recipe with Halo's sft.py on one Modal H100, as on any single-GPU host.
 
-    modal run --detach bountyforge_triage/modal_train_sft.py --dataset <hf user>/bountyforge-secret-triage \
-        --run-name sft-v1 [--epochs 2] [--lr 1e-4] [--hub-model-id <hf user>/bountyforge-triage-ministral3-8b-lora]
+    modal run --detach bountyforge_triage/modal_train_sft.py --run-name sft-v4 \
+        [--recipe examples/sft/ministral3/ministral3-8b-bountyforge-triage-lora.yaml] [--epochs 1]
+
+The adapter lands in /mnt/halo/checkpoints/<run-name> on the halo-runs volume.
 """
 
 from pathlib import Path
@@ -9,19 +11,16 @@ from pathlib import Path
 import modal
 
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
-MODEL = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
-LORA_TARGETS = r".*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))"
+REPO = Path(__file__).resolve().parent.parent
+RECIPE = "examples/sft/ministral3/ministral3-8b-bountyforge-triage-lora.yaml"
 
 app = modal.App("bountyforge-triage-sft")
 image = (
     modal.Image.from_registry(HALO_IMAGE)
     .entrypoint([])
-    .run_commands("pip install --upgrade 'typing_extensions>=4.14' 'aiohttp>=3.12' 'whitehalo==1.3.0'")
     .env(
         {
-            "HALO_IN_CONTAINER": "1",  # run Halo directly; Modal containers have no Docker
             "PYTHONPATH": "/workspace",
-            "CUDA_DEVICE_MAX_CONNECTIONS": "1",
             "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
             "HF_HOME": "/mnt/halo/hf",
             "HF_DATASETS_CACHE": "/mnt/halo/hf/datasets",
@@ -29,6 +28,7 @@ image = (
             "HALO_DATA_ROOT": "/mnt/halo",
         }
     )
+    .add_local_dir(REPO / "examples/sft/ministral3", "/recipes")
 )
 volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
 
@@ -40,57 +40,23 @@ volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=4 * 3600,
 )
-def train(dataset: str, run_name: str, epochs: float, lr: float, lora_r: int, hub_model_id: str) -> int:
-    import os
-
-    import whitehalo as wh
+def train(recipe: str, run_name: str, epochs: float) -> int:
+    import subprocess
 
     for subdir in ("hf", "hf/datasets", "tmp", "checkpoints"):
         (Path("/mnt/halo") / subdir).mkdir(parents=True, exist_ok=True)
-    os.chdir("/workspace")
-
-    entries = [
-        ("use_liger_kernel", False),
-        ("conversation_field", "messages"),
-        ("assistant_message_template", "[/INST]"),
-        ("test_size", 0.02),
-        ("use_peft", True),
-        ("lora_r", lora_r),
-        ("lora_alpha", 2 * lora_r),
-        ("lora_target_modules", LORA_TARGETS),
-        ("per_device_train_batch_size", 8),
-        ("per_device_eval_batch_size", 8),
-        ("gradient_accumulation_steps", 2),
-        ("num_train_epochs", epochs),
-        ("learning_rate", lr),
-        ("lr_scheduler_type", "cosine"),
-        ("warmup_steps", 20),
-        ("max_length", 1024),
-        ("packing", False),
-        ("eval_strategy", "steps"),
-        ("eval_steps", 100),
-        ("save_strategy", "epoch"),
-        ("save_only_model", True),
-        ("logging_steps", 5),
-        ("seed", 42),
-        ("report_to", "none"),
-    ]
-    if hub_model_id:
-        entries += [("push_to_hub", True), ("hub_model_id", hub_model_id), ("hub_private_repo", True)]
-    cfg = wh.InlineConfig(
-        model_name_or_path=MODEL,
-        output_dir=Path(f"/mnt/halo/checkpoints/{run_name}"),
-        dataset=(f"{dataset}@train",),
-        extra=tuple(wh.ConfigEntry(key=k, value=v) for k, v in entries),
-    )
-    result = wh.sft(cfg)
+    cmd = ["python", "scripts/training/sft.py", f"/recipes/{Path(recipe).name}",
+           f"--output_dir=/mnt/halo/checkpoints/{run_name}"]
+    if epochs:
+        cmd.append(f"--num_train_epochs={epochs}")
+    rc = subprocess.run(cmd, cwd="/workspace").returncode
     volume.commit()
-    return result.returncode
+    return rc
 
 
 @app.local_entrypoint()
-def main(dataset: str, run_name: str, epochs: float = 2.0, lr: float = 1e-4, lora_r: int = 32, hub_model_id: str = "") -> None:
-    rc = train.remote(dataset, run_name, epochs, lr, lora_r, hub_model_id)
+def main(run_name: str, recipe: str = RECIPE, epochs: float = 0.0) -> None:
+    rc = train.remote(recipe, run_name, epochs)
     print(f"train finished with return code {rc}")
     if rc != 0:
         raise SystemExit(rc)

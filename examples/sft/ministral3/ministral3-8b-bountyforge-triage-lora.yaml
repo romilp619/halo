@@ -1,0 +1,51 @@
+# SFT — Ministral 3 8B LoRA that triages BountyForge secret-scanner findings: each row is one regex hit (pattern,
+# value, 200 characters of code) and the answer is one of real_secret / public_by_design / test_or_placeholder /
+# false_positive with a one-line reason. One H100; one epoch scored best on live bug bounty sites (the second
+# overfits the planted rows). Data and eval: bountyforge_triage/.
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false               # Liger has no applier for this class; on, the run only warns
+
+# --- Dataset ---
+dataset:
+- R0W8L/bountyforge-secret-triage@train
+conversation_field: messages
+test_size: 0.02
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+# The language model's projections only, as in ministral3-14b-ultrachat-lora.yaml.
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 2        # a 16-row effective batch
+num_train_epochs: 1.0
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 20
+seed: 42
+
+# --- Sequence Length & Packing ---
+max_length: 1024                      # a finding with the system prompt is about 600 tokens
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/sft-ministral3-8b-bountyforge-triage-lora
+eval_strategy: steps
+eval_steps: 100
+save_strategy: epoch
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 5
+report_to: none
+
+# --- Tokens & chat template ---
+# [/INST] immediately precedes the assistant content, so it is the completions marker; the span ends at </s>.
+assistant_message_template: "[/INST]"

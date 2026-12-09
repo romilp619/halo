@@ -384,6 +384,25 @@ _kind(
     generic=False,
 )
 
+# Base64 image and font data: runs of A between header bytes read as AKIA/AIDA access key IDs to the AWS regex.
+def _base64_blob(r: random.Random) -> str:
+    head = r.choice(["/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD", "iVBORw0KGgoAAAANSUhEUgAAA", "d09GMgABAAAAA"])
+    run = r.choice(["AIDA", "AIDAQ", "AKIA"]) + "A" * r.randint(14, 30) + r.choice(["BA", "CA", "AA", "QA"])
+    tail = "".join(r.choice(["/8QAH", "RAAAQ", "QDAQE", "AAAAAAAAAAAAAAA", "/xAAd", "EAABB", "y8vLy8vL"]) for _ in range(8))
+    return head + _r(r, ALNUM + "+/", 24) + run + tail
+
+
+VALUES["base64_blob"] = {"false_positive": _base64_blob}
+_kind("base64_blob", ["src"], ["X"], [Shape('img.src="data:image/jpeg;base64,{v}";'),
+                                      Shape('url(data:font/woff2;base64,{v}) format("woff2")'),
+                                      Shape('backgroundImage:"url(data:image/png;base64,{v})"')], generic=False)
+
+# Adyen client-side encryption: an RSA public key (exponent 10001, then the modulus), made to ship in the page.
+VALUES["adyen_cse_key"] = {"public_by_design": lambda r: "10001|" + _r(r, "0123456789ABCDEF", 512)}
+_kind("adyen_cse_key", ["encryptKey", "cseKey", "adyenEncryptionKey"], ["ADYEN_CSE_KEY"],
+      [Shape('adyen:{{environment:"live",merchantAccount:"{app}",encryptKey:"{v}"}}'),
+       Shape('const cseInstance = adyenEncrypt.createEncryption("{v}", options);')])
+
 REASONS = {
     ("aws_access_key", "real_secret"): "An AKIA access key ID with a random body, the user half of a live AWS credential.",
     ("aws_access_key", "test_or_placeholder"): "AWS's documented example key or a filler body, not a live key.",
@@ -444,6 +463,8 @@ REASONS = {
 
 REASONS.update(
     {
+        ("base64_blob", "false_positive"): "Base64 image or font data in a data: URI; the AWS-looking run of A characters is pixel or glyph bytes, not a key.",
+        ("adyen_cse_key", "public_by_design"): "An Adyen client-side encryption key (10001| then an RSA modulus), a public key built to encrypt card data in the browser.",
         ("datadog_client_token", "public_by_design"): "A Datadog RUM/browser-logs client token (pub prefix), built to ship in browser code; it can only send telemetry.",
         ("datadog_client_token", "test_or_placeholder"): "A Datadog client token slot with a filler body.",
         ("datadog_api_key", "real_secret"): "A Datadog API key sent as DD-API-KEY to the Datadog API; it reads and writes account data.",
