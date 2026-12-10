@@ -46,7 +46,7 @@ GPT-5.6 0.908, Ministral 8B API 0.648.
 python bountyforge_triage/evaluate.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --adapter R0W8L/ministral3-8b-bountyforge-triage-lora --data R0W8L/bountyforge-secret-triage --split test --seed 0 --out /tmp/bountyforge-eval.json
 ```
 
-One H100, 3.7 minutes with the model download. Drop `--adapter` for the base model. Training:
+One H100, 5.2 minutes with a cold model download and no token. Drop `--adapter` for the base model. Training:
 `python scripts/training/sft.py examples/sft/ministral3/ministral3-8b-bountyforge-triage-lora.yaml` (one H100).
 
 ## What it builds on
